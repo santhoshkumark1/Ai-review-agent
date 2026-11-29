@@ -110,7 +110,8 @@ authorization control.
 - Duplicate topics require additional handling.
 - Baseline correction restores the trusted source
   rather than independently reconstructing it.
-- Actual token usage and API costs were not recorded.
+- Per-run token usage and costs were not recorded.
+  Cost estimates use aggregate dashboard usage.
 
 ## 8. AI Usage Disclosure
 
@@ -151,15 +152,24 @@ No real student or school records were used.
 
 ## 10. Model Configuration and Cost
 
-- Model: gpt-4o-mini
+- Configured model: gpt-4o-mini
+- Observed model version: gpt-4o-mini-2024-07-18
 - Prompt version: 2.0
 - Temperature: 0
 - Timeout: 30 seconds
 - Maximum SDK retries: 1
 
-API costs depend on input and output token usage.
-Actual historical token usage and costs were not
-recorded.
+OpenAI dashboard usage (November 28-29, 2026):
 
-The deterministic reviewer and mocked tests
-require no external API calls.
+- Total model requests: 31
+- Total tokens: 14,320
+- Displayed spend: $0.006
+- Estimated cost per request: $0.000194
+- Estimated eight-case evaluation cost: $0.00155
+
+The run estimate uses average observed request
+cost. Individual run costs were not recorded,
+and dashboard usage may include other requests.
+
+The deterministic reviewer and mocked automated
+tests incur no external API costs.
