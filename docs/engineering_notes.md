@@ -139,17 +139,6 @@ Recommended stopping rule: stop after a validated
 review response or a bounded retry. Escalate
 unresolved issues for human review.
 
-## Dataset and API Approval
-
-On November 28, 2026, the hiring representative
-confirmed that both OpenAI API usage and the
-synthetic evaluation dataset are permitted.
-
-The evaluation contains eight synthetic development
-cases and three held-out synthetic validation cases.
-
-No real student or school records were used.
-
 ## 10. Model Configuration and Cost
 
 - Configured model: gpt-4o-mini
