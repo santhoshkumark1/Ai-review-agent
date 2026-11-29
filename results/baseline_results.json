@@ -1,0 +1,130 @@
+[
+  {
+    "case_id": "case_001",
+    "subject": "Mathematics",
+    "expected_errors": 3,
+    "detected_errors": 3,
+    "metrics": {
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "exact_error_match": true,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_002",
+    "subject": "Science",
+    "expected_errors": 0,
+    "detected_errors": 0,
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "exact_error_match": true,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_003",
+    "subject": "English",
+    "expected_errors": 1,
+    "detected_errors": 1,
+    "metrics": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "exact_error_match": true,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_004",
+    "subject": "Mathematics - Semantic Matching",
+    "expected_errors": 0,
+    "detected_errors": 2,
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "exact_error_match": false,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_005",
+    "subject": "Science - Empty Extraction",
+    "expected_errors": 3,
+    "detected_errors": 3,
+    "metrics": {
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "exact_error_match": true,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_006",
+    "subject": "English - Ordering",
+    "expected_errors": 1,
+    "detected_errors": 1,
+    "metrics": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "exact_error_match": true,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_007",
+    "subject": "Science - Paraphrasing",
+    "expected_errors": 0,
+    "detected_errors": 4,
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 4,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "exact_error_match": false,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_008",
+    "subject": "History - Mixed Errors",
+    "expected_errors": 2,
+    "detected_errors": 4,
+    "metrics": {
+      "true_positives": 2,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667
+    },
+    "exact_error_match": false,
+    "correction_matches_source": true
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "validation_001",
+    "subject": "Physics",
+    "source_outline": [
+      "Speed",
+      "Velocity",
+      "Acceleration"
+    ],
+    "extracted_outline": [
+      "Speed",
+      "Acceleration",
+      "Electric circuits"
+    ],
+    "expected_errors": [
+      {"type": "missing", "topic": "Velocity"},
+      {"type": "invented", "topic": "Electric circuits"}
+    ]
+  },
+  {
+    "id": "validation_002",
+    "subject": "Biology",
+    "source_outline": [
+      "Structure of cells",
+      "Cell division"
+    ],
+    "extracted_outline": [
+      "Cell structure",
+      "Cell division"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "validation_003",
+    "subject": "Computer Science",
+    "source_outline": [
+      "Variables",
+      "Conditions",
+      "Loops"
+    ],
+    "extracted_outline": [
+      "Variables",
+      "Loops",
+      "Conditions"
+    ],
+    "expected_errors": [
+      {"type": "incorrect_order", "topic": "Conditions"}
+    ]
+  }
+]

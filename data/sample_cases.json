@@ -1,0 +1,162 @@
+[
+  {
+    "id": "case_001",
+    "subject": "Mathematics",
+    "source_outline": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "extracted_outline": [
+      "Introduction to fractions",
+      "Adding fractions",
+      "Algebra",
+      "Equivalent fractions"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Subtracting fractions"
+      },
+      {
+        "type": "invented",
+        "topic": "Algebra"
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Equivalent fractions"
+      }
+    ]
+  },
+  {
+    "id": "case_002",
+    "subject": "Science",
+    "source_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "extracted_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "case_003",
+    "subject": "English",
+    "source_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs",
+      "Adjectives"
+    ],
+    "extracted_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Adjectives"
+      }
+    ]
+  },
+  {
+    "id": "case_004",
+    "subject": "Mathematics - Semantic Matching",
+    "source_outline": [
+      "Introduction to fractions",
+      "Adding fractions"
+    ],
+    "extracted_outline": [
+      "Basics of fractions",
+      "Adding fractions"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "case_005",
+    "subject": "Science - Empty Extraction",
+    "source_outline": [
+      "Solar system",
+      "Planets",
+      "Gravity"
+    ],
+    "extracted_outline": [],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Solar system"
+      },
+      {
+        "type": "missing",
+        "topic": "Planets"
+      },
+      {
+        "type": "missing",
+        "topic": "Gravity"
+      }
+    ]
+  },
+  {
+    "id": "case_006",
+    "subject": "English - Ordering",
+    "source_outline": [
+      "Letters",
+      "Words",
+      "Sentences"
+    ],
+    "extracted_outline": [
+      "Letters",
+      "Sentences",
+      "Words"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Words"
+      }
+    ]
+  },
+  {
+    "id": "case_007",
+    "subject": "Science - Paraphrasing",
+    "source_outline": [
+      "States of matter",
+      "Properties of solids"
+    ],
+    "extracted_outline": [
+      "Different states of matter",
+      "Characteristics of solids"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "case_008",
+    "subject": "History - Mixed Errors",
+    "source_outline": [
+      "Ancient civilizations",
+      "Roman Empire",
+      "Middle Ages"
+    ],
+    "extracted_outline": [
+      "Early civilizations",
+      "Roman Empire",
+      "Space exploration"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Middle Ages"
+      },
+      {
+        "type": "invented",
+        "topic": "Space exploration"
+      }
+    ]
+  }
+]

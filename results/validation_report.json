@@ -1,0 +1,128 @@
+{
+  "baseline": {
+    "summary": {
+      "total_cases": 3,
+      "true_positives": 3,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1_score": 0.75,
+      "exact_matches": 2,
+      "case_accuracy": 0.6667
+    },
+    "cases": [
+      {
+        "case_id": "validation_001",
+        "subject": "Physics",
+        "expected_errors": 2,
+        "detected_errors": 2,
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "correction_matches_source": true
+      },
+      {
+        "case_id": "validation_002",
+        "subject": "Biology",
+        "expected_errors": 0,
+        "detected_errors": 2,
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "correction_matches_source": true
+      },
+      {
+        "case_id": "validation_003",
+        "subject": "Computer Science",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "correction_matches_source": true
+      }
+    ]
+  },
+  "ai": {
+    "summary": {
+      "total_cases": 3,
+      "true_positives": 2,
+      "false_positives": 4,
+      "false_negatives": 1,
+      "precision": 0.3333,
+      "recall": 0.6667,
+      "f1_score": 0.4444,
+      "exact_matches": 0,
+      "case_accuracy": 0.0
+    },
+    "cases": [
+      {
+        "case_id": "validation_001",
+        "subject": "Physics",
+        "expected_errors": 2,
+        "detected_errors": 3,
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1_score": 0.8
+        },
+        "exact_error_match": false,
+        "correction_matches_source": true
+      },
+      {
+        "case_id": "validation_002",
+        "subject": "Biology",
+        "expected_errors": 0,
+        "detected_errors": 2,
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "correction_matches_source": true
+      },
+      {
+        "case_id": "validation_003",
+        "subject": "Computer Science",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 1,
+          "false_negatives": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "correction_matches_source": true
+      }
+    ]
+  }
+}

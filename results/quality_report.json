@@ -1,0 +1,331 @@
+[
+  {
+    "case_id": "case_001",
+    "subject": "Mathematics",
+    "original_source": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "before_outline": [
+      "Introduction to fractions",
+      "Adding fractions",
+      "Algebra",
+      "Equivalent fractions"
+    ],
+    "after_outline": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Subtracting fractions"
+      },
+      {
+        "type": "invented",
+        "topic": "Algebra"
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Equivalent fractions"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Subtracting fractions",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Algebra",
+        "explanation": "Topic is not present in the original source."
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Equivalent fractions",
+        "explanation": "Topic appears in an incorrect order."
+      }
+    ],
+    "before_error_count": 3,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_002",
+    "subject": "Science",
+    "original_source": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "before_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "after_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "expected_errors": [],
+    "detected_errors": [],
+    "before_error_count": 0,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_003",
+    "subject": "English",
+    "original_source": [
+      "Nouns",
+      "Pronouns",
+      "Verbs",
+      "Adjectives"
+    ],
+    "before_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs"
+    ],
+    "after_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs",
+      "Adjectives"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Adjectives"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Adjectives",
+        "explanation": "Topic is missing from the extracted outline."
+      }
+    ],
+    "before_error_count": 1,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_004",
+    "subject": "Mathematics - Semantic Matching",
+    "original_source": [
+      "Introduction to fractions",
+      "Adding fractions"
+    ],
+    "before_outline": [
+      "Basics of fractions",
+      "Adding fractions"
+    ],
+    "after_outline": [
+      "Introduction to fractions",
+      "Adding fractions"
+    ],
+    "expected_errors": [],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Introduction to fractions",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Basics of fractions",
+        "explanation": "Topic is not present in the original source."
+      }
+    ],
+    "before_error_count": 2,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_005",
+    "subject": "Science - Empty Extraction",
+    "original_source": [
+      "Solar system",
+      "Planets",
+      "Gravity"
+    ],
+    "before_outline": [],
+    "after_outline": [
+      "Solar system",
+      "Planets",
+      "Gravity"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Solar system"
+      },
+      {
+        "type": "missing",
+        "topic": "Planets"
+      },
+      {
+        "type": "missing",
+        "topic": "Gravity"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Solar system",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Planets",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Gravity",
+        "explanation": "Topic is missing from the extracted outline."
+      }
+    ],
+    "before_error_count": 3,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_006",
+    "subject": "English - Ordering",
+    "original_source": [
+      "Letters",
+      "Words",
+      "Sentences"
+    ],
+    "before_outline": [
+      "Letters",
+      "Sentences",
+      "Words"
+    ],
+    "after_outline": [
+      "Letters",
+      "Words",
+      "Sentences"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Words"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Words",
+        "explanation": "Topic appears in an incorrect order."
+      }
+    ],
+    "before_error_count": 1,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_007",
+    "subject": "Science - Paraphrasing",
+    "original_source": [
+      "States of matter",
+      "Properties of solids"
+    ],
+    "before_outline": [
+      "Different states of matter",
+      "Characteristics of solids"
+    ],
+    "after_outline": [
+      "States of matter",
+      "Properties of solids"
+    ],
+    "expected_errors": [],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "States of matter",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Properties of solids",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Different states of matter",
+        "explanation": "Topic is not present in the original source."
+      },
+      {
+        "type": "invented",
+        "topic": "Characteristics of solids",
+        "explanation": "Topic is not present in the original source."
+      }
+    ],
+    "before_error_count": 4,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  },
+  {
+    "case_id": "case_008",
+    "subject": "History - Mixed Errors",
+    "original_source": [
+      "Ancient civilizations",
+      "Roman Empire",
+      "Middle Ages"
+    ],
+    "before_outline": [
+      "Early civilizations",
+      "Roman Empire",
+      "Space exploration"
+    ],
+    "after_outline": [
+      "Ancient civilizations",
+      "Roman Empire",
+      "Middle Ages"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Middle Ages"
+      },
+      {
+        "type": "invented",
+        "topic": "Space exploration"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Ancient civilizations",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Middle Ages",
+        "explanation": "Topic is missing from the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Early civilizations",
+        "explanation": "Topic is not present in the original source."
+      },
+      {
+        "type": "invented",
+        "topic": "Space exploration",
+        "explanation": "Topic is not present in the original source."
+      }
+    ],
+    "before_error_count": 4,
+    "after_error_count": 0,
+    "correction_matches_source": true
+  }
+]
