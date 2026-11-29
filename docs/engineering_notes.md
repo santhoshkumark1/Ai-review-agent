@@ -15,8 +15,8 @@ mid-level engineering requirements.
 
 - The source outline is trusted and correctly ordered.
 - Each outline contains a list of topics.
-- Synthetic data is used because official development
-  materials have not yet been received.
+- Synthetic evaluation data is used with approval
+  from the hiring representative.
 - Equivalent paraphrases should not be treated as errors.
 - The application is a local prototype.
 
@@ -72,6 +72,20 @@ but did not outperform the deterministic baseline.
 
 Failed cases were retained for transparency.
 
+A separate AI correction evaluation produced:
+
+- Completed reviews: 8/8
+- True positives: 8
+- False positives: 8
+- False negatives: 2
+- F1-score: 61.54%
+- Exact source corrections: 8/8
+- Remaining deterministic error flags: 0
+- Average review latency: 1.87 seconds
+
+All corrected outlines matched the trusted source,
+although error detection remained imperfect.
+
 ## 6. Reliability and Security
 
 - Input and response schema validation.
@@ -81,7 +95,9 @@ Failed cases were retained for transparency.
 - No real student or school records.
 - Local application execution.
 
-External API authorization must be confirmed.
+External API usage has been approved by the
+hiring representative.
+
 The current UI confirmation is not a backend
 authorization control.
 
@@ -105,8 +121,8 @@ debugging and documentation.
 Generated code was exercised through automated
 tests, local application testing and evaluation.
 
-The runtime AI reviewer uses the configured
-OpenAI model.
+The runtime AI reviewer uses OpenAI gpt-4o-mini
+with prompt version 2.0 and temperature 0.
 
 ## 9. Next Steps
 
@@ -133,22 +149,17 @@ cases and three held-out synthetic validation cases.
 
 No real student or school records were used.
 
-## Model Configuration and Cost
+## 10. Model Configuration and Cost
 
-- Runtime model: gpt-4o-mini
+- Model: gpt-4o-mini
 - Prompt version: 2.0
 - Temperature: 0
 - Timeout: 30 seconds
 - Maximum SDK retries: 1
 
-The OpenAI API is usage-based. Actual token usage
-and historical costs were not recorded.
+API costs depend on input and output token usage.
+Actual historical token usage and costs were not
+recorded.
 
-Run cost can be estimated using input and output
-token counts multiplied by the applicable model
-token prices.
-
-The deterministic reviewer and mocked automated
-tests require no external API calls.
-
-AI outputs may vary even with temperature set to 0.
+The deterministic reviewer and mocked tests
+require no external API calls.
