@@ -1,4 +1,4 @@
-# Omnix360 - AI Outline Review Agent
+#AI Outline Review Agent
 
 ## Project Overview
 
