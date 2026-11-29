@@ -3,7 +3,6 @@ from pathlib import Path
 
 from app.schemas import ReviewRequest
 from app.reviewer import review_outline
-from app.evaluator import calculate_metrics
 
 
 with open("data/sample_cases.json") as file:

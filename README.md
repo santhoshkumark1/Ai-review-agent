@@ -1,4 +1,4 @@
-#AI Outline Review Agent
+# AI Outline Review Agent
 
 ## Project Overview
 
@@ -24,11 +24,9 @@ and an experimental LLM-powered reviewer.
 
 ## Prerequisites
 
-- Python 3.10 or later
+- Python 3.14.2 (tested version)
 - pip
 - OpenAI API key for optional AI mode
-
-Developed and tested using Python 3.14.2.
 
 ## Installation
 
@@ -88,6 +86,12 @@ Generate before-and-after correction evidence:
 
 ```bash
 python -m app.quality_report
+```
+
+Generate AI correction evidence (optional, requires an API key):
+
+```bash
+python -m app.ai_quality_report
 ```
 
 ## Development Evaluation Results
@@ -166,14 +170,14 @@ cases produced the following results:
 All corrected outlines matched the trusted source.
 However, error detection remains imperfect.
 
-Both synthetic data and OpenAI API usage were
-approved by the hiring representative.
-
 Additional evidence:
 - results/ai_quality_report.json
 - results/ai_quality_summary.json
 - results/model_config.json
 - results/test_results.txt
+- ```bash
+  python -m app.compare --ai --output results/ai_correction_evidence.json
+  ```
 
 ## Future Improvements
 

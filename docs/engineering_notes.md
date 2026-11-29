@@ -15,8 +15,7 @@ mid-level engineering requirements.
 
 - The source outline is trusted and correctly ordered.
 - Each outline contains a list of topics.
-- Synthetic evaluation data is used with approval
-  from the hiring representative.
+- Evaluation uses synthetic curriculum outlines.
 - Equivalent paraphrases should not be treated as errors.
 - The application is a local prototype.
 
