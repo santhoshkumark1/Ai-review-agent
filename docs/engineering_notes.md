@@ -121,3 +121,34 @@ OpenAI model.
 Recommended stopping rule: stop after a validated
 review response or a bounded retry. Escalate
 unresolved issues for human review.
+
+## Dataset and API Approval
+
+On November 28, 2026, the hiring representative
+confirmed that both OpenAI API usage and the
+synthetic evaluation dataset are permitted.
+
+The evaluation contains eight synthetic development
+cases and three held-out synthetic validation cases.
+
+No real student or school records were used.
+
+## Model Configuration and Cost
+
+- Runtime model: gpt-4o-mini
+- Prompt version: 2.0
+- Temperature: 0
+- Timeout: 30 seconds
+- Maximum SDK retries: 1
+
+The OpenAI API is usage-based. Actual token usage
+and historical costs were not recorded.
+
+Run cost can be estimated using input and output
+token counts multiplied by the applicable model
+token prices.
+
+The deterministic reviewer and mocked automated
+tests require no external API calls.
+
+AI outputs may vary even with temperature set to 0.

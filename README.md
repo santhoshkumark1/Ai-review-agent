@@ -149,6 +149,32 @@ The AI reviewer remains experimental.
 - results/quality_report.json
 - results/validation_report.json
 
+## AI Correction Quality
+
+A separate evaluation of eight synthetic development
+cases produced the following results:
+
+- Completed reviews: 8/8
+- True positives: 8
+- False positives: 8
+- False negatives: 2
+- Exact source corrections: 8/8
+- Remaining deterministic error flags: 0
+- Total execution time: 14.945 seconds
+- Average review latency: 1.87 seconds
+
+All corrected outlines matched the trusted source.
+However, error detection remains imperfect.
+
+Both synthetic data and OpenAI API usage were
+approved by the hiring representative.
+
+Additional evidence:
+- results/ai_quality_report.json
+- results/ai_quality_summary.json
+- results/model_config.json
+- results/test_results.txt
+
 ## Future Improvements
 
 - Hybrid semantic and deterministic validation.

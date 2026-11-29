@@ -1,0 +1,11 @@
+{
+  "total_cases": 8,
+  "completed_cases": 8,
+  "failed_cases": 0,
+  "true_positives": 8,
+  "false_positives": 8,
+  "false_negatives": 2,
+  "remaining_flags": 0,
+  "exact_source_corrections": 8,
+  "total_latency_seconds": 14.945
+}

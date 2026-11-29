@@ -1,0 +1,472 @@
+[
+  {
+    "case_id": "case_001",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "before_outline": [
+      "Introduction to fractions",
+      "Adding fractions",
+      "Algebra",
+      "Equivalent fractions"
+    ],
+    "after_outline": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Subtracting fractions"
+      },
+      {
+        "type": "invented",
+        "topic": "Algebra"
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Equivalent fractions"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Subtracting fractions",
+        "explanation": "The topic 'Subtracting fractions' from the original source is not present in the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Algebra",
+        "explanation": "The topic 'Algebra' in the extracted outline does not exist in the original source."
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Adding fractions",
+        "explanation": "The topic 'Adding fractions' appears after 'Introduction to fractions' in the original source but is listed before it in the extracted outline."
+      }
+    ],
+    "missed_errors": [
+      [
+        "incorrect_order",
+        "equivalent fractions"
+      ]
+    ],
+    "false_positives": [
+      [
+        "incorrect_order",
+        "adding fractions"
+      ]
+    ],
+    "metrics": {
+      "true_positives": 2,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1_score": 0.6667
+    },
+    "before_expected_errors": 3,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 3.073
+  },
+  {
+    "case_id": "case_002",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "before_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "after_outline": [
+      "Introduction to plants",
+      "Parts of a plant",
+      "Photosynthesis"
+    ],
+    "expected_errors": [],
+    "detected_errors": [],
+    "missed_errors": [],
+    "false_positives": [],
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "before_expected_errors": 0,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 0.713
+  },
+  {
+    "case_id": "case_003",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs",
+      "Adjectives"
+    ],
+    "before_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs"
+    ],
+    "after_outline": [
+      "Nouns",
+      "Pronouns",
+      "Verbs",
+      "Adjectives"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Adjectives"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Adjectives",
+        "explanation": "The topic 'Adjectives' from the original source is not present in the extracted outline."
+      }
+    ],
+    "missed_errors": [],
+    "false_positives": [],
+    "metrics": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "before_expected_errors": 1,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 1.331
+  },
+  {
+    "case_id": "case_004",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Introduction to fractions",
+      "Adding fractions"
+    ],
+    "before_outline": [
+      "Basics of fractions",
+      "Adding fractions"
+    ],
+    "after_outline": [
+      "Introduction to fractions",
+      "Adding fractions"
+    ],
+    "expected_errors": [],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Introduction to fractions",
+        "explanation": "The topic 'Introduction to fractions' from the original source is not present in the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Basics of fractions",
+        "explanation": "The topic 'Basics of fractions' in the extracted outline does not have an equivalent in the original source."
+      }
+    ],
+    "missed_errors": [],
+    "false_positives": [
+      [
+        "invented",
+        "basics of fractions"
+      ],
+      [
+        "missing",
+        "introduction to fractions"
+      ]
+    ],
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "before_expected_errors": 0,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 1.458
+  },
+  {
+    "case_id": "case_005",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Solar system",
+      "Planets",
+      "Gravity"
+    ],
+    "before_outline": [],
+    "after_outline": [
+      "Solar system",
+      "Planets",
+      "Gravity"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Solar system"
+      },
+      {
+        "type": "missing",
+        "topic": "Planets"
+      },
+      {
+        "type": "missing",
+        "topic": "Gravity"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Solar system",
+        "explanation": "The topic 'Solar system' from the original source is missing in the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Planets",
+        "explanation": "The topic 'Planets' from the original source is missing in the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Gravity",
+        "explanation": "The topic 'Gravity' from the original source is missing in the extracted outline."
+      }
+    ],
+    "missed_errors": [],
+    "false_positives": [],
+    "metrics": {
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "before_expected_errors": 3,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 2.74
+  },
+  {
+    "case_id": "case_006",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Letters",
+      "Words",
+      "Sentences"
+    ],
+    "before_outline": [
+      "Letters",
+      "Sentences",
+      "Words"
+    ],
+    "after_outline": [
+      "Letters",
+      "Words",
+      "Sentences"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Words"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Sentences",
+        "explanation": "The topic 'Sentences' appears before 'Words' in the extracted outline, but 'Words' comes before 'Sentences' in the original source outline."
+      }
+    ],
+    "missed_errors": [
+      [
+        "incorrect_order",
+        "words"
+      ]
+    ],
+    "false_positives": [
+      [
+        "incorrect_order",
+        "sentences"
+      ]
+    ],
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0
+    },
+    "before_expected_errors": 1,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 1.217
+  },
+  {
+    "case_id": "case_007",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "States of matter",
+      "Properties of solids"
+    ],
+    "before_outline": [
+      "Different states of matter",
+      "Characteristics of solids"
+    ],
+    "after_outline": [
+      "States of matter",
+      "Properties of solids"
+    ],
+    "expected_errors": [],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Properties of solids",
+        "explanation": "The extracted outline does not include the topic 'Properties of solids' from the original source."
+      },
+      {
+        "type": "invented",
+        "topic": "Different states of matter",
+        "explanation": "The extracted outline includes the topic 'Different states of matter', which does not have an equivalent in the original source."
+      }
+    ],
+    "missed_errors": [],
+    "false_positives": [
+      [
+        "invented",
+        "different states of matter"
+      ],
+      [
+        "missing",
+        "properties of solids"
+      ]
+    ],
+    "metrics": {
+      "true_positives": 0,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "before_expected_errors": 0,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 1.592
+  },
+  {
+    "case_id": "case_008",
+    "status": "completed",
+    "model": "gpt-4o-mini",
+    "prompt_version": "2.0",
+    "source_outline": [
+      "Ancient civilizations",
+      "Roman Empire",
+      "Middle Ages"
+    ],
+    "before_outline": [
+      "Early civilizations",
+      "Roman Empire",
+      "Space exploration"
+    ],
+    "after_outline": [
+      "Ancient civilizations",
+      "Roman Empire",
+      "Middle Ages"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Middle Ages"
+      },
+      {
+        "type": "invented",
+        "topic": "Space exploration"
+      }
+    ],
+    "detected_errors": [
+      {
+        "type": "missing",
+        "topic": "Ancient civilizations",
+        "explanation": "The topic 'Ancient civilizations' from the original source is not present in the extracted outline."
+      },
+      {
+        "type": "missing",
+        "topic": "Middle Ages",
+        "explanation": "The topic 'Middle Ages' from the original source is not present in the extracted outline."
+      },
+      {
+        "type": "invented",
+        "topic": "Early civilizations",
+        "explanation": "The topic 'Early civilizations' in the extracted outline does not have a corresponding topic in the original source."
+      },
+      {
+        "type": "invented",
+        "topic": "Space exploration",
+        "explanation": "The topic 'Space exploration' in the extracted outline does not have a corresponding topic in the original source."
+      }
+    ],
+    "missed_errors": [],
+    "false_positives": [
+      [
+        "invented",
+        "early civilizations"
+      ],
+      [
+        "missing",
+        "ancient civilizations"
+      ]
+    ],
+    "metrics": {
+      "true_positives": 2,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667
+    },
+    "before_expected_errors": 2,
+    "after_rule_based_flags": 0,
+    "correction_matches_source": true,
+    "latency_seconds": 2.821
+  }
+]
