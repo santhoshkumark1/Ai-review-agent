@@ -115,12 +115,12 @@ authorization control.
 
 ## 8. AI Usage Disclosure
 
-ChatGPT and Claude Code were used to assist with
-implementation, prompt refinement, test development,
-debugging and documentation.
+ChatGPT (GPT-6.2) was used to assist with code
+generation, implementation, prompt refinement,
+test development, debugging and documentation.
 
-Generated code was exercised through automated
-tests, local application testing and evaluation.
+The generated code was validated through automated
+tests, manual application testing and evaluation.
 
 The runtime AI reviewer uses OpenAI gpt-4o-mini
 with prompt version 2.0 and temperature 0.
