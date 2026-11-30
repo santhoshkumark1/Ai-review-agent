@@ -2,6 +2,9 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
+ErrorType = Literal["missing", "invented", "incorrect_order", "duplicate"]
+
+
 class ReviewRequest(BaseModel):
     source_outline: list[str] = Field(min_length=1)
     extracted_outline: list[str]
@@ -23,7 +26,7 @@ class ReviewRequest(BaseModel):
 
 
 class ReviewError(BaseModel):
-    type: Literal["missing", "invented", "incorrect_order"]
+    type: ErrorType
     topic: str
     explanation: str
 
@@ -32,3 +35,10 @@ class ReviewResponse(BaseModel):
     errors: list[ReviewError]
     corrected_outline: list[str]
     total_errors: int = Field(ge=0)
+
+    # Review metadata. Defaults keep the rule-based reviewer simple.
+    reviewer: str = "rule_based"
+    attempts: int = Field(default=1, ge=1)
+    needs_human_review: bool = False
+    warnings: list[str] = Field(default_factory=list)
+    token_usage: dict[str, int] | None = None

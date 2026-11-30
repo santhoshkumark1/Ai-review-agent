@@ -1,0 +1,609 @@
+{
+  "dataset": "data/sample_cases.json",
+  "baseline": {
+    "summary": {
+      "total_cases": 14,
+      "completed_cases": 14,
+      "failed_cases": 0,
+      "true_positives": 17,
+      "false_positives": 10,
+      "false_negatives": 0,
+      "precision": 0.6296,
+      "recall": 1.0,
+      "f1_score": 0.7727,
+      "exact_matches": 10,
+      "case_accuracy": 0.7143,
+      "before_quality_errors": 17,
+      "after_quality_errors": 10,
+      "cases_improved": 9,
+      "cases_worsened": 2,
+      "needs_human_review": 0,
+      "total_tokens": 0,
+      "execution_time_seconds": 0.0012
+    },
+    "cases": [
+      {
+        "case_id": "case_001",
+        "subject": "Mathematics",
+        "expected_errors": 3,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 3,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Introduction to fractions",
+          "Adding fractions",
+          "Algebra",
+          "Equivalent fractions"
+        ],
+        "after_outline": [
+          "Introduction to fractions",
+          "Equivalent fractions",
+          "Adding fractions",
+          "Subtracting fractions"
+        ],
+        "reference_outline": [
+          "Introduction to fractions",
+          "Equivalent fractions",
+          "Adding fractions",
+          "Subtracting fractions"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_002",
+        "subject": "Science",
+        "expected_errors": 0,
+        "detected_errors": 0,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "after_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "reference_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_003",
+        "subject": "English",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs"
+        ],
+        "after_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs",
+          "Adjectives"
+        ],
+        "reference_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs",
+          "Adjectives"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_004",
+        "subject": "Mathematics - Semantic Matching",
+        "expected_errors": 0,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "basics of fractions"
+          ],
+          [
+            "missing",
+            "introduction to fractions"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Basics of fractions",
+          "Adding fractions"
+        ],
+        "after_outline": [
+          "Introduction to fractions",
+          "Adding fractions"
+        ],
+        "reference_outline": [
+          "Basics of fractions",
+          "Adding fractions"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_005",
+        "subject": "Science - Empty Extraction",
+        "expected_errors": 3,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 3,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [],
+        "after_outline": [
+          "Solar system",
+          "Planets",
+          "Gravity"
+        ],
+        "reference_outline": [
+          "Solar system",
+          "Planets",
+          "Gravity"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_006",
+        "subject": "English - Ordering",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Letters",
+          "Sentences",
+          "Words"
+        ],
+        "after_outline": [
+          "Letters",
+          "Words",
+          "Sentences"
+        ],
+        "reference_outline": [
+          "Letters",
+          "Words",
+          "Sentences"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_007",
+        "subject": "Science - Paraphrasing",
+        "expected_errors": 0,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "characteristics of solids"
+          ],
+          [
+            "invented",
+            "different states of matter"
+          ],
+          [
+            "missing",
+            "properties of solids"
+          ],
+          [
+            "missing",
+            "states of matter"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Different states of matter",
+          "Characteristics of solids"
+        ],
+        "after_outline": [
+          "States of matter",
+          "Properties of solids"
+        ],
+        "reference_outline": [
+          "Different states of matter",
+          "Characteristics of solids"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_008",
+        "subject": "History - Mixed Errors",
+        "expected_errors": 2,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "early civilizations"
+          ],
+          [
+            "missing",
+            "ancient civilizations"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1_score": 0.6667
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Early civilizations",
+          "Roman Empire",
+          "Space exploration"
+        ],
+        "after_outline": [
+          "Ancient civilizations",
+          "Roman Empire",
+          "Middle Ages"
+        ],
+        "reference_outline": [
+          "Early civilizations",
+          "Roman Empire",
+          "Middle Ages"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_009",
+        "subject": "Mathematics - Duplicate",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Place value",
+          "Rounding",
+          "Rounding",
+          "Estimation"
+        ],
+        "after_outline": [
+          "Place value",
+          "Rounding",
+          "Estimation"
+        ],
+        "reference_outline": [
+          "Place value",
+          "Rounding",
+          "Estimation"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_010",
+        "subject": "Science - Punctuation and Case",
+        "expected_errors": 0,
+        "detected_errors": 0,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "after_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "reference_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_011",
+        "subject": "History - Topic Moved to Front",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Aftermath",
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles"
+        ],
+        "after_outline": [
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles",
+          "Aftermath"
+        ],
+        "reference_outline": [
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles",
+          "Aftermath"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_012",
+        "subject": "Mathematics - Missing Objective",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Unit 2: Decimals"
+        ],
+        "after_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Objective: Order fractions on a number line",
+          "Unit 2: Decimals"
+        ],
+        "reference_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Objective: Order fractions on a number line",
+          "Unit 2: Decimals"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_013",
+        "subject": "Science - Invented Objective",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Explain plate tectonics",
+          "Objective: Read a weather map"
+        ],
+        "after_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Read a weather map"
+        ],
+        "reference_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Read a weather map"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      },
+      {
+        "case_id": "case_014",
+        "subject": "English - Paraphrase Plus Real Errors",
+        "expected_errors": 3,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "identifying the main idea"
+          ],
+          [
+            "missing",
+            "main idea"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 3,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1_score": 0.75
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Identifying the main idea",
+          "Making inferences",
+          "Supporting details",
+          "Poetry analysis"
+        ],
+        "after_outline": [
+          "Main idea",
+          "Supporting details",
+          "Summarizing",
+          "Making inferences"
+        ],
+        "reference_outline": [
+          "Identifying the main idea",
+          "Supporting details",
+          "Summarizing",
+          "Making inferences"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "status": "completed"
+      }
+    ]
+  },
+  "ai_status": "Not evaluated"
+}

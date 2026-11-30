@@ -6,12 +6,14 @@ An educational outline review application that
 compares extracted outlines against trusted source
 outlines and identifies:
 
-- Missing topics
-- Invented topics
+- Missing topics and learning objectives
+- Invented topics and objectives
+- Duplicate topics
 - Incorrect topic ordering
 
-The application provides a deterministic reviewer
-and an experimental LLM-powered reviewer.
+The AI reviewer is the main feature. A deterministic
+reviewer serves as a comparison baseline and as an
+exact-match check on the AI output.
 
 ## Technology Stack
 
@@ -66,79 +68,125 @@ streamlit run frontend/dashboard.py
 python -m pytest tests/ -v
 ```
 
-Result: 25 automated tests passed.
+Result: 43 automated tests passed (see results/test_results.txt).
 
 ## Run Evaluation
 
-Rule-based evaluation:
+Rule-based baseline on the development set:
 
 ```bash
-python -m app.compare
+python -m app.compare --output results/dev_report.json
 ```
 
-Optional authorized AI evaluation:
+Held-out synthetic set:
 
 ```bash
-python -m app.compare --ai
+python -m app.compare --dataset data/validation_cases.json --output results/validation_report.json
 ```
 
-Generate before-and-after correction evidence:
+Add `--ai` to either command to also run the AI reviewer
+(calls the OpenAI API; requires `OPENAI_API_KEY`).
+
+Each report contains, per case: detected, missed and
+false-positive errors; the before and after outlines;
+the gold reference outline; before/after quality error
+counts; retry attempts; human-review flags; and token usage.
+
+## How Review Works
+
+1. **Detect.** The AI reviewer (prompt 3.0) compares the
+   source and extracted outlines semantically and reports
+   missing, invented, duplicate and incorrect-order items.
+   Learning objectives are treated as outline items.
+2. **Validate against the inputs.** Every reported topic
+   must be copied from the correct outline, and must not
+   contradict an exact match (for example, "missing" for a
+   topic that is plainly present).
+3. **Retry and stop.** If the response is unparseable or
+   ungrounded, the model is told what was wrong and retried
+   once. After two attempts, ungrounded errors are dropped
+   and the result is flagged `needs_human_review`.
+4. **Correct.** The corrected outline is built by applying
+   the validated errors to the extracted outline: invented
+   and duplicate items are removed, moved items are
+   reordered and missing items are inserted. Undetected
+   errors stay in the outline, so the after-quality score
+   depends on detection quality. No new content is added.
+
+The deterministic reviewer uses the same correction step.
+It serves as the comparison baseline and as the exact-match
+cross-check in step 2.
+
+## Measuring Before/After Quality
+
+For each case, a gold reference outline is built by applying
+the labelled errors to the extracted outline. Labelled
+paraphrases keep their extracted wording. Quality errors are
+the number of differences from that reference, before and
+after review.
+
+## Evaluation Results
+
+Datasets: 14 development cases, 10 held-out cases (synthetic;
+synthetic data approved by the hiring contact). Labels follow
+the conventions in the AI prompt (ties in ordering flag the
+later item).
+
+### Rule-based baseline (current code)
+
+| Metric | Development | Held-out |
+|---|---:|---:|
+| Precision | 62.96% | 64.71% |
+| Recall | 100% | 100% |
+| F1-score | 77.27% | 78.57% |
+| Case accuracy | 10/14 | 8/10 |
+| Quality errors before → after | 17 → 10 | 11 → 6 |
+| Cases improved / worsened | 9 / 2 | 7 / 2 |
+
+All baseline false positives come from paraphrases
+(e.g. "Cell structure" vs "Structure of cells"), which
+exact matching cannot recognize. The quality metric counts
+replacing a valid paraphrase with source wording as two
+differences, so paraphrase cases can get worse after review.
+
+### AI reviewer (prompt 3.0)
+
+**Not yet evaluated.** Prompt 3.0, grounding validation,
+retries and the new correction step were added after the
+last AI run. Run:
 
 ```bash
-python -m app.quality_report
+python -m app.compare --ai --output results/dev_report.json
+python -m app.compare --ai --dataset data/validation_cases.json --output results/validation_report.json
 ```
 
-Generate AI correction evidence (optional, requires an API key):
+No accuracy improvement is claimed until these results exist.
 
-```bash
-python -m app.ai_quality_report
-```
+### Earlier results (prompt 2.0, 8 + 3 cases)
 
-## Development Evaluation Results
+Kept for transparency in `results/archive_prompt_v2/`.
+These used the earlier code, smaller datasets and a
+correction step that copied the source outline.
 
 | Metric | Baseline | AI V1 | AI V2 |
 |---|---:|---:|---:|
-| Precision | 55.56% | 53.85% | 56.25% |
-| Recall | 100% | 70% | 90% |
-| F1-score | 71.43% | 60.87% | 69.23% |
-| Case accuracy | 62.5% | 37.5% | 50% |
-
-## Held-Out Synthetic Validation
-
-| Metric | Baseline | AI V2 |
-|---|---:|---:|
-| Precision | 60% | 33.33% |
-| Recall | 100% | 66.67% |
-| F1-score | 75% | 44.44% |
-| Case accuracy | 66.67% | 0% |
-
-## Key Findings
-
-Structured prompt refinement improved the AI
-reviewer's development F1-score from 60.87%
-to 69.23%.
-
-However, the deterministic baseline performed
-better on both development and held-out datasets.
-
-The AI reviewer remains experimental.
+| Development F1 | 71.43% | 60.87% | 69.23% |
+| Held-out F1 | 75% | — | 44.44% |
 
 ## Limitations
 
-- Evaluation uses small synthetic datasets.
-- Rule-based matching cannot reliably recognize
-  semantic paraphrases.
-- AI responses may contain false positives or
-  miss actual errors.
-- Exact topic matching can penalize alternative
-  but reasonable ordering labels.
-- Correction restores the trusted source outline.
-  This does not independently establish AI
-  correction quality.
-- Duplicate topics and complex learning objectives
-  require further investigation.
-- External API authorization is not enforced
-  at the backend.
+- Small synthetic datasets; results are not statistically
+  meaningful.
+- The rule-based reviewer cannot recognize paraphrases.
+- AI responses may vary between runs.
+- Grounding catches hallucinated or contradictory topics but
+  cannot verify semantic judgements (whether two items are
+  really equivalent).
+- Ordering labels can be ambiguous when several minimal
+  moves exist; a fixed tie rule is used.
+- Objectives are handled as flat outline items, without a
+  unit/objective hierarchy.
+- External API authorization is not enforced at the backend.
 
 ## Documentation
 
@@ -147,42 +195,16 @@ The AI reviewer remains experimental.
 
 ## Evaluation Evidence
 
-- results/baseline_results.json
-- results/comparison_v1.json
-- results/comparison_v2.json
-- results/quality_report.json
+- results/dev_report.json
 - results/validation_report.json
-
-## AI Correction Quality
-
-A separate evaluation of eight synthetic development
-cases produced the following results:
-
-- Completed reviews: 8/8
-- True positives: 8
-- False positives: 8
-- False negatives: 2
-- Exact source corrections: 8/8
-- Remaining deterministic error flags: 0
-- Total execution time: 14.945 seconds
-- Average review latency: 1.87 seconds
-
-All corrected outlines matched the trusted source.
-However, error detection remains imperfect.
-
-Additional evidence:
-- results/ai_quality_report.json
-- results/ai_quality_summary.json
-- results/model_config.json
 - results/test_results.txt
-- ```bash
-  python -m app.compare --ai --output results/ai_correction_evidence.json
-  ```
+- results/model_config.json
+- results/archive_prompt_v2/ (earlier runs)
 
 ## Future Improvements
 
-- Hybrid semantic and deterministic validation.
-- Larger independently labelled datasets.
-- Improved semantic matching.
+- Run and report prompt 3.0 AI evaluation, repeated to
+  measure run-to-run variation.
+- Larger, independently labelled datasets.
+- Unit/objective hierarchy in the schema.
 - Backend authorization controls.
-- Token usage and cost tracking.

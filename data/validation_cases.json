@@ -13,8 +13,14 @@
       "Electric circuits"
     ],
     "expected_errors": [
-      {"type": "missing", "topic": "Velocity"},
-      {"type": "invented", "topic": "Electric circuits"}
+      {
+        "type": "missing",
+        "topic": "Velocity"
+      },
+      {
+        "type": "invented",
+        "topic": "Electric circuits"
+      }
     ]
   },
   {
@@ -44,7 +50,156 @@
       "Conditions"
     ],
     "expected_errors": [
-      {"type": "incorrect_order", "topic": "Conditions"}
+      {
+        "type": "incorrect_order",
+        "topic": "Conditions"
+      }
+    ]
+  },
+  {
+    "id": "validation_004",
+    "subject": "Chemistry - Duplicate and Missing",
+    "source_outline": [
+      "Atoms",
+      "Elements",
+      "Compounds",
+      "Mixtures"
+    ],
+    "extracted_outline": [
+      "Atoms",
+      "Elements",
+      "Elements",
+      "Compounds"
+    ],
+    "expected_errors": [
+      {
+        "type": "duplicate",
+        "topic": "Elements"
+      },
+      {
+        "type": "missing",
+        "topic": "Mixtures"
+      }
+    ]
+  },
+  {
+    "id": "validation_005",
+    "subject": "Geography - Paraphrase Only",
+    "source_outline": [
+      "Latitude and longitude",
+      "Map scales",
+      "Climate zones"
+    ],
+    "extracted_outline": [
+      "Lines of latitude and longitude",
+      "Using map scales",
+      "Climate zones"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "validation_006",
+    "subject": "Mathematics - Similar but Different",
+    "source_outline": [
+      "Area of rectangles",
+      "Perimeter of rectangles"
+    ],
+    "extracted_outline": [
+      "Area of rectangles",
+      "Area of triangles"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Perimeter of rectangles"
+      },
+      {
+        "type": "invented",
+        "topic": "Area of triangles"
+      }
+    ]
+  },
+  {
+    "id": "validation_007",
+    "subject": "Biology - Missing Objective",
+    "source_outline": [
+      "Unit: Ecosystems",
+      "Objective: Identify producers and consumers",
+      "Objective: Explain decomposition"
+    ],
+    "extracted_outline": [
+      "Unit: Ecosystems",
+      "Objective: Identify producers and consumers"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Objective: Explain decomposition"
+      }
+    ]
+  },
+  {
+    "id": "validation_008",
+    "subject": "History - Reversed Pair and Invented",
+    "source_outline": [
+      "Colonial America",
+      "American Revolution",
+      "Constitution",
+      "Westward expansion"
+    ],
+    "extracted_outline": [
+      "Colonial America",
+      "Constitution",
+      "American Revolution",
+      "Westward expansion",
+      "Cold War"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "American Revolution"
+      },
+      {
+        "type": "invented",
+        "topic": "Cold War"
+      }
+    ]
+  },
+  {
+    "id": "validation_009",
+    "subject": "English - Clean Extraction",
+    "source_outline": [
+      "Narrative writing",
+      "Persuasive writing",
+      "Editing and revising"
+    ],
+    "extracted_outline": [
+      "Narrative Writing",
+      "Persuasive writing",
+      "Editing and revising"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "validation_010",
+    "subject": "Computer Science - Last Topic Moved First",
+    "source_outline": [
+      "Algorithms",
+      "Sequences",
+      "Debugging",
+      "Functions"
+    ],
+    "extracted_outline": [
+      "Functions",
+      "Algorithms",
+      "Sequences",
+      "Debugging"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Functions"
+      }
     ]
   }
 ]

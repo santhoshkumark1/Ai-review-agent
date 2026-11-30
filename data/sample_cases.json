@@ -158,5 +158,135 @@
         "topic": "Space exploration"
       }
     ]
+  },
+  {
+    "id": "case_009",
+    "subject": "Mathematics - Duplicate",
+    "source_outline": [
+      "Place value",
+      "Rounding",
+      "Estimation"
+    ],
+    "extracted_outline": [
+      "Place value",
+      "Rounding",
+      "Rounding",
+      "Estimation"
+    ],
+    "expected_errors": [
+      {
+        "type": "duplicate",
+        "topic": "Rounding"
+      }
+    ]
+  },
+  {
+    "id": "case_010",
+    "subject": "Science - Punctuation and Case",
+    "source_outline": [
+      "Food chains",
+      "Food webs",
+      "Energy pyramids"
+    ],
+    "extracted_outline": [
+      "Food chains.",
+      "FOOD WEBS",
+      "Energy pyramids"
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "case_011",
+    "subject": "History - Topic Moved to Front",
+    "source_outline": [
+      "Causes of World War I",
+      "Major battles",
+      "Treaty of Versailles",
+      "Aftermath"
+    ],
+    "extracted_outline": [
+      "Aftermath",
+      "Causes of World War I",
+      "Major battles",
+      "Treaty of Versailles"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Aftermath"
+      }
+    ]
+  },
+  {
+    "id": "case_012",
+    "subject": "Mathematics - Missing Objective",
+    "source_outline": [
+      "Unit 1: Fractions",
+      "Objective: Compare fractions using benchmarks",
+      "Objective: Order fractions on a number line",
+      "Unit 2: Decimals"
+    ],
+    "extracted_outline": [
+      "Unit 1: Fractions",
+      "Objective: Compare fractions using benchmarks",
+      "Unit 2: Decimals"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Objective: Order fractions on a number line"
+      }
+    ]
+  },
+  {
+    "id": "case_013",
+    "subject": "Science - Invented Objective",
+    "source_outline": [
+      "Unit: Weather",
+      "Objective: Describe the water cycle",
+      "Objective: Read a weather map"
+    ],
+    "extracted_outline": [
+      "Unit: Weather",
+      "Objective: Describe the water cycle",
+      "Objective: Explain plate tectonics",
+      "Objective: Read a weather map"
+    ],
+    "expected_errors": [
+      {
+        "type": "invented",
+        "topic": "Objective: Explain plate tectonics"
+      }
+    ]
+  },
+  {
+    "id": "case_014",
+    "subject": "English - Paraphrase Plus Real Errors",
+    "source_outline": [
+      "Main idea",
+      "Supporting details",
+      "Summarizing",
+      "Making inferences"
+    ],
+    "extracted_outline": [
+      "Identifying the main idea",
+      "Making inferences",
+      "Supporting details",
+      "Poetry analysis"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Summarizing"
+      },
+      {
+        "type": "invented",
+        "topic": "Poetry analysis"
+      },
+      {
+        "type": "incorrect_order",
+        "topic": "Supporting details"
+      }
+    ]
   }
 ]

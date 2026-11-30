@@ -8,17 +8,21 @@ flowchart TD
     B --> C[FastAPI Backend]
     C --> D[Pydantic Input Validation]
     D --> E{Review Mode}
+    E --> G[AI Reviewer, prompt 3.0]
+    G <--> H[OpenAI API]
+    G --> V[Grounding Check vs Inputs]
+    V -- invalid, attempt 1 --> G
+    V -- invalid after 2 attempts --> R[Flag for Teacher Review]
     E --> F[Rule-Based Reviewer]
-    E --> G[AI Reviewer]
-    G --> H[OpenAI API]
-    H --> G
-    F --> I[Structured Review Response]
-    G --> I
+    V --> X[Apply Corrections to Extracted Outline]
+    R --> X
+    F --> X
+    X --> I[Structured Review Response]
     I --> B
-    J[Synthetic Dataset] --> K[Evaluation Engine]
+    J[Synthetic Dataset + Labels] --> K[Evaluation Engine]
     K --> F
     K --> G
-    K --> L[Comparison Reports]
+    K --> L[Precision/Recall + Before/After Quality Reports]
 ```
 
 ## Components
@@ -27,7 +31,12 @@ flowchart TD
 - FastAPI: REST API and request handling.
 - Pydantic: Input and response validation.
 - Rule-based reviewer: Deterministic error detection.
-- AI reviewer: LLM-based semantic review.
+- AI reviewer: LLM-based semantic review (main feature).
+- Grounding check: rejects AI errors not copied from the
+  inputs or contradicting exact matches; retries once,
+  then flags for teacher review.
+- Correction step: applies validated errors to the
+  extracted outline; never adds new content.
 - Evaluation engine: Precision, recall, F1-score,
   false positives and false negatives.
 - Pytest: Automated testing and failure simulation.

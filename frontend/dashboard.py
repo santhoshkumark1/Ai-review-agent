@@ -183,12 +183,26 @@ if st.button(
             for error in errors
         )
 
-        col1, col2, col3, col4 = st.columns(4)
+        duplicates = sum(
+            error["type"] == "duplicate"
+            for error in errors
+        )
+
+        col1, col2, col3, col4, col5 = st.columns(5)
 
         col1.metric("Total Errors", result["total_errors"])
         col2.metric("Missing", missing)
         col3.metric("Invented", invented)
         col4.metric("Ordering", ordering)
+        col5.metric("Duplicates", duplicates)
+
+        if result.get("needs_human_review"):
+            st.error(
+                "The AI response could not be fully validated "
+                "against the outlines. Teacher review required."
+            )
+            for warning in result.get("warnings", []):
+                st.caption(warning)
 
         st.subheader("3. Detected Issues")
 

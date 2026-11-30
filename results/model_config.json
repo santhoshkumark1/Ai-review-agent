@@ -1,11 +1,14 @@
 {
   "python_version": "3.14.2",
   "model": "gpt-4o-mini",
-  "prompt_version": "2.0",
+  "prompt_version": "3.0",
   "temperature": 0,
   "timeout_seconds": 30,
-  "max_retries": 1,
-  "dataset": "Synthetic",
-  "output_variability": "AI responses may vary between runs.",
-  "actual_api_cost": "Not recorded"
+  "sdk_network_retries": 1,
+  "max_review_attempts": 2,
+  "dataset": "Synthetic (approved by hiring contact)",
+  "development_cases": 14,
+  "held_out_cases": 10,
+  "output_variability": "AI responses may vary between runs; rerun to measure.",
+  "token_usage": "Recorded per case in AI reports (token_usage field)"
 }
