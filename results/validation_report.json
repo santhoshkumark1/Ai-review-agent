@@ -433,5 +433,489 @@
       }
     ]
   },
-  "ai_status": "Not evaluated"
+  "ai_model": "gpt-4o-mini",
+  "ai_prompt_version": "3.0",
+  "ai": {
+    "summary": {
+      "total_cases": 10,
+      "completed_cases": 10,
+      "failed_cases": 0,
+      "true_positives": 10,
+      "false_positives": 7,
+      "false_negatives": 1,
+      "precision": 0.5882,
+      "recall": 0.9091,
+      "f1_score": 0.7143,
+      "exact_matches": 6,
+      "case_accuracy": 0.6,
+      "before_quality_errors": 11,
+      "after_quality_errors": 7,
+      "cases_improved": 6,
+      "cases_worsened": 3,
+      "needs_human_review": 0,
+      "total_tokens": 6337,
+      "execution_time_seconds": 16.7219
+    },
+    "cases": [
+      {
+        "case_id": "validation_001",
+        "subject": "Physics",
+        "expected_errors": 2,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "acceleration"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1_score": 0.8
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Speed",
+          "Acceleration",
+          "Electric circuits"
+        ],
+        "after_outline": [
+          "Speed",
+          "Velocity",
+          "Acceleration"
+        ],
+        "reference_outline": [
+          "Speed",
+          "Velocity",
+          "Acceleration"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 385,
+          "completion_tokens": 99,
+          "total_tokens": 484
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_002",
+        "subject": "Biology",
+        "expected_errors": 0,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "cell structure"
+          ],
+          [
+            "missing",
+            "structure of cells"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Cell structure",
+          "Cell division"
+        ],
+        "after_outline": [
+          "Structure of cells",
+          "Cell division"
+        ],
+        "reference_outline": [
+          "Cell structure",
+          "Cell division"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 385,
+          "completion_tokens": 68,
+          "total_tokens": 453
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_003",
+        "subject": "Computer Science",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Variables",
+          "Loops",
+          "Conditions"
+        ],
+        "after_outline": [
+          "Variables",
+          "Conditions",
+          "Loops"
+        ],
+        "reference_outline": [
+          "Variables",
+          "Conditions",
+          "Loops"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 384,
+          "completion_tokens": 39,
+          "total_tokens": 423
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_004",
+        "subject": "Chemistry - Duplicate and Missing",
+        "expected_errors": 2,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Atoms",
+          "Elements",
+          "Elements",
+          "Compounds"
+        ],
+        "after_outline": [
+          "Atoms",
+          "Elements",
+          "Compounds",
+          "Mixtures"
+        ],
+        "reference_outline": [
+          "Atoms",
+          "Elements",
+          "Compounds",
+          "Mixtures"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 391,
+          "completion_tokens": 62,
+          "total_tokens": 453
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_005",
+        "subject": "Geography - Paraphrase Only",
+        "expected_errors": 0,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "lines of latitude and longitude"
+          ],
+          [
+            "invented",
+            "using map scales"
+          ],
+          [
+            "missing",
+            "map scales"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Lines of latitude and longitude",
+          "Using map scales",
+          "Climate zones"
+        ],
+        "after_outline": [
+          "Map scales",
+          "Climate zones"
+        ],
+        "reference_outline": [
+          "Lines of latitude and longitude",
+          "Using map scales",
+          "Climate zones"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 3,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 395,
+          "completion_tokens": 113,
+          "total_tokens": 508
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_006",
+        "subject": "Mathematics - Similar but Different",
+        "expected_errors": 2,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Area of rectangles",
+          "Area of triangles"
+        ],
+        "after_outline": [
+          "Area of rectangles",
+          "Perimeter of rectangles"
+        ],
+        "reference_outline": [
+          "Area of rectangles",
+          "Perimeter of rectangles"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 389,
+          "completion_tokens": 63,
+          "total_tokens": 452
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_007",
+        "subject": "Biology - Missing Objective",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Unit: Ecosystems",
+          "Objective: Identify producers and consumers"
+        ],
+        "after_outline": [
+          "Unit: Ecosystems",
+          "Objective: Identify producers and consumers",
+          "Objective: Explain decomposition"
+        ],
+        "reference_outline": [
+          "Unit: Ecosystems",
+          "Objective: Identify producers and consumers",
+          "Objective: Explain decomposition"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 953,
+          "completion_tokens": 131,
+          "total_tokens": 1084
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_008",
+        "subject": "History - Reversed Pair and Invented",
+        "expected_errors": 2,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Colonial America",
+          "Constitution",
+          "American Revolution",
+          "Westward expansion",
+          "Cold War"
+        ],
+        "after_outline": [
+          "Colonial America",
+          "American Revolution",
+          "Constitution",
+          "Westward expansion"
+        ],
+        "reference_outline": [
+          "Colonial America",
+          "American Revolution",
+          "Constitution",
+          "Westward expansion"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 946,
+          "completion_tokens": 180,
+          "total_tokens": 1126
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_009",
+        "subject": "English - Clean Extraction",
+        "expected_errors": 0,
+        "detected_errors": 0,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Narrative Writing",
+          "Persuasive writing",
+          "Editing and revising"
+        ],
+        "after_outline": [
+          "Narrative Writing",
+          "Persuasive writing",
+          "Editing and revising"
+        ],
+        "reference_outline": [
+          "Narrative Writing",
+          "Persuasive writing",
+          "Editing and revising"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 875,
+          "completion_tokens": 48,
+          "total_tokens": 923
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_010",
+        "subject": "Computer Science - Last Topic Moved First",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [
+          [
+            "incorrect_order",
+            "functions"
+          ]
+        ],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "debugging"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 1,
+          "false_negatives": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Functions",
+          "Algorithms",
+          "Sequences",
+          "Debugging"
+        ],
+        "after_outline": [
+          "Debugging",
+          "Functions",
+          "Algorithms",
+          "Sequences"
+        ],
+        "reference_outline": [
+          "Algorithms",
+          "Sequences",
+          "Debugging",
+          "Functions"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 390,
+          "completion_tokens": 41,
+          "total_tokens": 431
+        },
+        "status": "completed"
+      }
+    ]
+  }
 }

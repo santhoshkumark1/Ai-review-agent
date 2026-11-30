@@ -19,7 +19,7 @@
       "cases_worsened": 2,
       "needs_human_review": 0,
       "total_tokens": 0,
-      "execution_time_seconds": 0.0012
+      "execution_time_seconds": 0.0011
     },
     "cases": [
       {
@@ -605,5 +605,672 @@
       }
     ]
   },
-  "ai_status": "Not evaluated"
+  "ai_model": "gpt-4o-mini",
+  "ai_prompt_version": "3.0",
+  "ai": {
+    "summary": {
+      "total_cases": 14,
+      "completed_cases": 14,
+      "failed_cases": 0,
+      "true_positives": 16,
+      "false_positives": 10,
+      "false_negatives": 1,
+      "precision": 0.6154,
+      "recall": 0.9412,
+      "f1_score": 0.7442,
+      "exact_matches": 9,
+      "case_accuracy": 0.6429,
+      "before_quality_errors": 17,
+      "after_quality_errors": 8,
+      "cases_improved": 9,
+      "cases_worsened": 2,
+      "needs_human_review": 2,
+      "total_tokens": 7921,
+      "execution_time_seconds": 22.7892
+    },
+    "cases": [
+      {
+        "case_id": "case_001",
+        "subject": "Mathematics",
+        "expected_errors": 3,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 3,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Introduction to fractions",
+          "Adding fractions",
+          "Algebra",
+          "Equivalent fractions"
+        ],
+        "after_outline": [
+          "Introduction to fractions",
+          "Equivalent fractions",
+          "Adding fractions",
+          "Subtracting fractions"
+        ],
+        "reference_outline": [
+          "Introduction to fractions",
+          "Equivalent fractions",
+          "Adding fractions",
+          "Subtracting fractions"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 399,
+          "completion_tokens": 103,
+          "total_tokens": 502
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_002",
+        "subject": "Science",
+        "expected_errors": 0,
+        "detected_errors": 0,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "after_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "reference_outline": [
+          "Introduction to plants",
+          "Parts of a plant",
+          "Photosynthesis"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 396,
+          "completion_tokens": 4,
+          "total_tokens": 400
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_003",
+        "subject": "English",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs"
+        ],
+        "after_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs",
+          "Adjectives"
+        ],
+        "reference_outline": [
+          "Nouns",
+          "Pronouns",
+          "Verbs",
+          "Adjectives"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 394,
+          "completion_tokens": 37,
+          "total_tokens": 431
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_004",
+        "subject": "Mathematics - Semantic Matching",
+        "expected_errors": 0,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "basics of fractions"
+          ],
+          [
+            "missing",
+            "introduction to fractions"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Basics of fractions",
+          "Adding fractions"
+        ],
+        "after_outline": [
+          "Introduction to fractions",
+          "Adding fractions"
+        ],
+        "reference_outline": [
+          "Basics of fractions",
+          "Adding fractions"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 386,
+          "completion_tokens": 62,
+          "total_tokens": 448
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_005",
+        "subject": "Science - Empty Extraction",
+        "expected_errors": 3,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 3,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [],
+        "after_outline": [
+          "Solar system",
+          "Planets",
+          "Gravity"
+        ],
+        "reference_outline": [
+          "Solar system",
+          "Planets",
+          "Gravity"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 380,
+          "completion_tokens": 93,
+          "total_tokens": 473
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_006",
+        "subject": "English - Ordering",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Letters",
+          "Sentences",
+          "Words"
+        ],
+        "after_outline": [
+          "Letters",
+          "Words",
+          "Sentences"
+        ],
+        "reference_outline": [
+          "Letters",
+          "Words",
+          "Sentences"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 386,
+          "completion_tokens": 32,
+          "total_tokens": 418
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_007",
+        "subject": "Science - Paraphrasing",
+        "expected_errors": 0,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "characteristics of solids"
+          ],
+          [
+            "invented",
+            "different states of matter"
+          ],
+          [
+            "missing",
+            "properties of solids"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Different states of matter",
+          "Characteristics of solids"
+        ],
+        "after_outline": [
+          "Properties of solids"
+        ],
+        "reference_outline": [
+          "Different states of matter",
+          "Characteristics of solids"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 3,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 389,
+          "completion_tokens": 92,
+          "total_tokens": 481
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_008",
+        "subject": "History - Mixed Errors",
+        "expected_errors": 2,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "roman empire"
+          ],
+          [
+            "invented",
+            "early civilizations"
+          ],
+          [
+            "missing",
+            "ancient civilizations"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1_score": 0.5714
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Early civilizations",
+          "Roman Empire",
+          "Space exploration"
+        ],
+        "after_outline": [
+          "Ancient civilizations",
+          "Roman Empire",
+          "Middle Ages"
+        ],
+        "reference_outline": [
+          "Early civilizations",
+          "Roman Empire",
+          "Middle Ages"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 391,
+          "completion_tokens": 172,
+          "total_tokens": 563
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_009",
+        "subject": "Mathematics - Duplicate",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Place value",
+          "Rounding",
+          "Rounding",
+          "Estimation"
+        ],
+        "after_outline": [
+          "Place value",
+          "Rounding",
+          "Estimation"
+        ],
+        "reference_outline": [
+          "Place value",
+          "Rounding",
+          "Estimation"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 393,
+          "completion_tokens": 33,
+          "total_tokens": 426
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_010",
+        "subject": "Science - Punctuation and Case",
+        "expected_errors": 0,
+        "detected_errors": 0,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "after_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "reference_outline": [
+          "Food chains.",
+          "FOOD WEBS",
+          "Energy pyramids"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 0,
+        "needs_human_review": true,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 963,
+          "completion_tokens": 197,
+          "total_tokens": 1160
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_011",
+        "subject": "History - Topic Moved to Front",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Aftermath",
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles"
+        ],
+        "after_outline": [
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles",
+          "Aftermath"
+        ],
+        "reference_outline": [
+          "Causes of World War I",
+          "Major battles",
+          "Treaty of Versailles",
+          "Aftermath"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 408,
+          "completion_tokens": 40,
+          "total_tokens": 448
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_012",
+        "subject": "Mathematics - Missing Objective",
+        "expected_errors": 1,
+        "detected_errors": 1,
+        "missed_errors": [],
+        "false_positive_errors": [],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        },
+        "exact_error_match": true,
+        "before_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Unit 2: Decimals"
+        ],
+        "after_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Objective: Order fractions on a number line",
+          "Unit 2: Decimals"
+        ],
+        "reference_outline": [
+          "Unit 1: Fractions",
+          "Objective: Compare fractions using benchmarks",
+          "Objective: Order fractions on a number line",
+          "Unit 2: Decimals"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 423,
+          "completion_tokens": 38,
+          "total_tokens": 461
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_013",
+        "subject": "Science - Invented Objective",
+        "expected_errors": 1,
+        "detected_errors": 2,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "objective explain plate tectonics"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1_score": 0.6667
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Explain plate tectonics",
+          "Objective: Read a weather map"
+        ],
+        "after_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Read a weather map"
+        ],
+        "reference_outline": [
+          "Unit: Weather",
+          "Objective: Describe the water cycle",
+          "Objective: Read a weather map"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 0,
+        "needs_human_review": true,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 977,
+          "completion_tokens": 216,
+          "total_tokens": 1193
+        },
+        "status": "completed"
+      },
+      {
+        "case_id": "case_014",
+        "subject": "English - Paraphrase Plus Real Errors",
+        "expected_errors": 3,
+        "detected_errors": 3,
+        "missed_errors": [
+          [
+            "incorrect_order",
+            "supporting details"
+          ]
+        ],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "identifying the main idea"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 1,
+          "false_negatives": 1,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1_score": 0.6667
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Identifying the main idea",
+          "Making inferences",
+          "Supporting details",
+          "Poetry analysis"
+        ],
+        "after_outline": [
+          "Identifying the main idea",
+          "Summarizing",
+          "Making inferences",
+          "Supporting details"
+        ],
+        "reference_outline": [
+          "Identifying the main idea",
+          "Supporting details",
+          "Summarizing",
+          "Making inferences"
+        ],
+        "before_quality_errors": 3,
+        "after_quality_errors": 1,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 403,
+          "completion_tokens": 114,
+          "total_tokens": 517
+        },
+        "status": "completed"
+      }
+    ]
+  }
 }

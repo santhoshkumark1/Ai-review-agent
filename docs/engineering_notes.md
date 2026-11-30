@@ -97,11 +97,27 @@ Rule-based baseline (current code):
 
 All remaining baseline errors come from paraphrases.
 
-The AI reviewer with prompt 3.0 has not been evaluated
-yet. No improvement is claimed until it is. Earlier
-prompt 2.0 results (development F1 69.23%, held-out
-44.44%) used different code and smaller datasets; they are
-archived in results/archive_prompt_v2/.
+AI reviewer (gpt-4o-mini, prompt 3.0):
+
+| | Development (2 runs) | Held-out |
+|---|---:|---:|
+| F1-score | 74.42% | 71.43% |
+| Recall | 94.12% | 90.91% |
+| Quality errors before → after | 17 → 7 / 8 | 11 → 7 |
+| Flagged for teacher review | 1 / 2 | 0 |
+
+Review improved outline quality with both reviewers, but
+the AI reviewer did not beat the baseline on detection, so
+no accuracy improvement is claimed. The model still
+treated most paraphrases as invented + missing and
+sometimes flagged the wrong item as moved. In one case a
+false positive removed a valid topic. Grounding with retry
+caught ungrounded or contradictory output in 5 of 24 cases
+and escalated 2. Results varied slightly between runs at
+temperature 0.
+
+Earlier prompt 2.0 results are archived in
+results/archive_prompt_v2/.
 
 ## 6. Reliability and Security
 
@@ -143,8 +159,10 @@ prompt version 3.0 and temperature 0.
 
 ## 9. Next Steps
 
-- Run the prompt 3.0 AI evaluation several times to
-  measure accuracy and run-to-run variation.
+- Hybrid reviewer: the model decides semantic matches
+  only; code handles ordering, duplicates and correction.
+- Compare a stronger model and repeat runs to measure
+  variation more precisely.
 - Add a unit/objective hierarchy.
 - Larger, independently labelled datasets.
 - Enforce backend authorization for external calls.
@@ -158,8 +176,10 @@ prompt version 3.0 and temperature 0.
 - Timeout: 30 seconds
 - Review attempts: up to 2
 
-Token usage is now recorded per case in evaluation
-reports. Earlier prompt 2.0 runs: 31 requests,
+Token usage is recorded per case. Prompt 3.0 runs:
+dev 6,688 input + 1,233 output tokens (16 calls),
+held-out 5,493 + 844 (13 calls); about $0.0017 and
+$0.0013 per run at gpt-4o-mini list prices. Earlier prompt 2.0 runs: 31 requests,
 14,320 tokens, $0.006 displayed spend (dashboard
 aggregate, may include other requests).
 

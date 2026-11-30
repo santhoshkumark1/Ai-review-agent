@@ -149,18 +149,61 @@ exact matching cannot recognize. The quality metric counts
 replacing a valid paraphrase with source wording as two
 differences, so paraphrase cases can get worse after review.
 
-### AI reviewer (prompt 3.0)
+### AI reviewer (gpt-4o-mini, prompt 3.0) vs baseline
 
-**Not yet evaluated.** Prompt 3.0, grounding validation,
-retries and the new correction step were added after the
-last AI run. Run:
+| Metric | Baseline dev | AI dev (run 1 / run 2) | Baseline held-out | AI held-out |
+|---|---:|---:|---:|---:|
+| Precision | 62.96% | 61.54% / 61.54% | 64.71% | 58.82% |
+| Recall | 100% | 94.12% / 94.12% | 100% | 90.91% |
+| F1-score | 77.27% | 74.42% / 74.42% | 78.57% | 71.43% |
+| Case accuracy | 10/14 | 8/14 / 9/14 | 8/10 | 6/10 |
+| Quality errors before → after | 17 → 10 | 17 → 7 / 17 → 8 | 11 → 6 | 11 → 7 |
+| Flagged for teacher review | 0 | 1 / 2 | 0 | 0 |
+| Tokens | 0 | 7,918 / 7,921 | 0 | 6,337 |
+| Run time | <0.01 s | 24.0 s / 22.8 s | <0.01 s | 16.7 s |
 
-```bash
-python -m app.compare --ai --output results/dev_report.json
-python -m app.compare --ai --dataset data/validation_cases.json --output results/validation_report.json
-```
+`results/dev_report.json` holds dev run 2;
+`results/validation_report.json` holds the held-out run.
 
-No accuracy improvement is claimed until these results exist.
+**Findings**
+
+- **Review improves quality for both reviewers.** Quality
+  errors fell from 17 to 7–10 (dev) and from 11 to 6–7
+  (held-out).
+- **The AI reviewer did not beat the baseline on detection.**
+  F1 was 2.9 points lower on dev and 7.1 points lower on
+  held-out. No accuracy improvement is claimed.
+- **Paraphrases are still the main failure.** gpt-4o-mini
+  still flagged most paraphrases as invented + missing
+  (e.g. "Cell structure" vs "Structure of cells"), which
+  is the case the AI reviewer was meant to handle. In
+  case_007 it reported two invented items but only one
+  missing, so the correction dropped "States of matter":
+  a false positive that removed content.
+- **Ordering is less reliable than the rule-based logic.**
+  In case_014 and validation_010 the model flagged the
+  wrong item as moved; in validation_010 the correction
+  made the outline worse.
+- **Grounding and retries worked as a safety net.** 5 of 24
+  cases (run 2 dev + held-out) needed a second attempt after the check rejected
+  ungrounded or contradictory errors (for example, calling
+  "Food chains." invented when "Food chains" is in the
+  source). In 2 dev cases the second attempt was still
+  ungrounded, so the result was flagged for teacher review.
+- **Run-to-run variation exists at temperature 0.**
+  Precision/recall were identical across the two dev runs,
+  but case accuracy (8 vs 9), after-quality (7 vs 8) and
+  escalations (1 vs 2) changed.
+
+**Cost.** Dev run: 6,688 input + 1,233 output tokens over
+16 calls; held-out: 5,493 + 844 over 13 calls. At
+gpt-4o-mini list prices ($0.15 / $0.60 per million input /
+output tokens) that is about $0.0017 and $0.0013 per run.
+
+**Implication.** A hybrid is the likely next step: use the
+model only to decide which items match semantically, and
+let deterministic code handle ordering, duplicates and
+correction.
 
 ### Earlier results (prompt 2.0, 8 + 3 cases)
 
@@ -203,8 +246,11 @@ correction step that copied the source outline.
 
 ## Future Improvements
 
-- Run and report prompt 3.0 AI evaluation, repeated to
-  measure run-to-run variation.
+- Hybrid reviewer: model decides semantic matches only;
+  code handles ordering, duplicates and correction.
+- Compare a stronger model against gpt-4o-mini.
+- Require a matching missing/invented pair before removing
+  an item flagged as invented, to avoid content loss.
 - Larger, independently labelled datasets.
 - Unit/objective hierarchy in the schema.
 - Backend authorization controls.
