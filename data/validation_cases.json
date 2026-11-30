@@ -21,7 +21,8 @@
         "type": "invented",
         "topic": "Electric circuits"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_002",
@@ -34,7 +35,8 @@
       "Cell structure",
       "Cell division"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "validation_003",
@@ -54,7 +56,8 @@
         "type": "incorrect_order",
         "topic": "Conditions"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_004",
@@ -80,7 +83,8 @@
         "type": "missing",
         "topic": "Mixtures"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_005",
@@ -95,7 +99,8 @@
       "Using map scales",
       "Climate zones"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "validation_006",
@@ -117,7 +122,8 @@
         "type": "invented",
         "topic": "Area of triangles"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_007",
@@ -136,7 +142,8 @@
         "type": "missing",
         "topic": "Objective: Explain decomposition"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_008",
@@ -163,7 +170,8 @@
         "type": "invented",
         "topic": "Cold War"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "validation_009",
@@ -178,7 +186,8 @@
       "Persuasive writing",
       "Editing and revising"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "validation_010",
@@ -200,6 +209,117 @@
         "type": "incorrect_order",
         "topic": "Functions"
       }
+    ],
+    "category": "original"
+  },
+  {
+    "id": "validation_011",
+    "subject": "Mathematics - OCR Typos + Missing + Invented",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Ratios",
+      "Rates",
+      "Unit rates",
+      "Proportions"
+    ],
+    "extracted_outline": [
+      "Ratlos",
+      "Rates",
+      "Unit rate",
+      "Percentages"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Proportions"
+      },
+      {
+        "type": "invented",
+        "topic": "Percentages"
+      }
     ]
+  },
+  {
+    "id": "validation_012",
+    "subject": "History - OCR + Duplicate",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Thirteen colonies",
+      "Boston Tea Party",
+      "Declaration of Independence"
+    ],
+    "extracted_outline": [
+      "13 colonies",
+      "Boston Tea Party",
+      "Declaraton of Independence",
+      "Boston Tea Party"
+    ],
+    "expected_errors": [
+      {
+        "type": "duplicate",
+        "topic": "Boston Tea Party"
+      }
+    ]
+  },
+  {
+    "id": "validation_013",
+    "subject": "Science - OCR Objective + Invented Objective",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Unit: Magnetism",
+      "Objective: Identify magnetic materials",
+      "Objective: Describe magnetic poles"
+    ],
+    "extracted_outline": [
+      "Unit: Magnetism",
+      "Objective: Identfy magnetic materials",
+      "Objective: Describe magnetic poles",
+      "Objective: Build an electric motor"
+    ],
+    "expected_errors": [
+      {
+        "type": "invented",
+        "topic": "Objective: Build an electric motor"
+      }
+    ]
+  },
+  {
+    "id": "validation_014",
+    "subject": "English - OCR Typo + Ordering",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Simple sentences",
+      "Compound sentences",
+      "Complex sentences",
+      "Punctuation"
+    ],
+    "extracted_outline": [
+      "Simple sentences",
+      "Complex sentences",
+      "Compound sentences",
+      "Punctuaton"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Compound sentences"
+      }
+    ]
+  },
+  {
+    "id": "validation_015",
+    "subject": "Geography - OCR Typos Only",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Climate",
+      "Weather patterns",
+      "Seasons"
+    ],
+    "extracted_outline": [
+      "Climat",
+      "Weather paterns",
+      "Seasons"
+    ],
+    "expected_errors": []
   }
 ]

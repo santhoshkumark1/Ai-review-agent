@@ -129,12 +129,14 @@ def evaluate_dataset(file_path, reviewer=review_outline):
             results.append({
                 "case_id": case["id"],
                 "subject": case["subject"],
+                "category": case.get("category", "original"),
                 "status": "failed",
                 "error_type": type(error).__name__
             })
             continue
 
         result = evaluate_case(case, response)
+        result["category"] = case.get("category", "original")
         result["status"] = "completed"
         results.append(result)
 

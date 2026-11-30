@@ -27,7 +27,8 @@
         "type": "incorrect_order",
         "topic": "Equivalent fractions"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_002",
@@ -42,7 +43,8 @@
       "Parts of a plant",
       "Photosynthesis"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "case_003",
@@ -63,7 +65,8 @@
         "type": "missing",
         "topic": "Adjectives"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_004",
@@ -76,7 +79,8 @@
       "Basics of fractions",
       "Adding fractions"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "case_005",
@@ -100,7 +104,8 @@
         "type": "missing",
         "topic": "Gravity"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_006",
@@ -120,7 +125,8 @@
         "type": "incorrect_order",
         "topic": "Words"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_007",
@@ -133,7 +139,8 @@
       "Different states of matter",
       "Characteristics of solids"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "case_008",
@@ -157,7 +164,8 @@
         "type": "invented",
         "topic": "Space exploration"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_009",
@@ -178,7 +186,8 @@
         "type": "duplicate",
         "topic": "Rounding"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_010",
@@ -193,7 +202,8 @@
       "FOOD WEBS",
       "Energy pyramids"
     ],
-    "expected_errors": []
+    "expected_errors": [],
+    "category": "original"
   },
   {
     "id": "case_011",
@@ -215,7 +225,8 @@
         "type": "incorrect_order",
         "topic": "Aftermath"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_012",
@@ -236,7 +247,8 @@
         "type": "missing",
         "topic": "Objective: Order fractions on a number line"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_013",
@@ -257,7 +269,8 @@
         "type": "invented",
         "topic": "Objective: Explain plate tectonics"
       }
-    ]
+    ],
+    "category": "original"
   },
   {
     "id": "case_014",
@@ -287,6 +300,143 @@
         "type": "incorrect_order",
         "topic": "Supporting details"
       }
+    ],
+    "category": "original"
+  },
+  {
+    "id": "case_015",
+    "subject": "Science - OCR Typos + Real Errors",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Photosynthesis",
+      "Cellular respiration",
+      "Food chains",
+      "Food webs"
+    ],
+    "extracted_outline": [
+      "Photosynthesls",
+      "Cellular respiraton",
+      "Food chains",
+      "Volcanoes"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Food webs"
+      },
+      {
+        "type": "invented",
+        "topic": "Volcanoes"
+      }
     ]
+  },
+  {
+    "id": "case_016",
+    "subject": "Mathematics - OCR Typos + Invented",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Introduction to fractions",
+      "Equivalent fractions",
+      "Adding fractions",
+      "Subtracting fractions"
+    ],
+    "extracted_outline": [
+      "Introducton to fractions",
+      "Equivalnet fractions",
+      "Adding fractons",
+      "Subtracting fractions",
+      "Algebra"
+    ],
+    "expected_errors": [
+      {
+        "type": "invented",
+        "topic": "Algebra"
+      }
+    ]
+  },
+  {
+    "id": "case_017",
+    "subject": "History - Abbreviations + Missing",
+    "category": "ocr_messy",
+    "source_outline": [
+      "World War II",
+      "United Nations",
+      "Cold War",
+      "Fall of the Berlin Wall"
+    ],
+    "extracted_outline": [
+      "WWII",
+      "UN",
+      "Cold War"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Fall of the Berlin Wall"
+      }
+    ]
+  },
+  {
+    "id": "case_018",
+    "subject": "Mathematics - OCR Objectives + Missing Objective",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Unit 3: Geometry",
+      "Objective: Classify triangles by sides",
+      "Objective: Measure angles with a protractor",
+      "Objective: Find the area of a triangle"
+    ],
+    "extracted_outline": [
+      "Unit 3: Geometry",
+      "Objective: Classfy triangles by sides",
+      "Objective: Find the area of a triangel"
+    ],
+    "expected_errors": [
+      {
+        "type": "missing",
+        "topic": "Objective: Measure angles with a protractor"
+      }
+    ]
+  },
+  {
+    "id": "case_019",
+    "subject": "English - OCR Typo + Ordering",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Nouns",
+      "Verbs",
+      "Adjectives",
+      "Adverbs"
+    ],
+    "extracted_outline": [
+      "Nouns",
+      "Adjectives",
+      "Verbs",
+      "Adverbz"
+    ],
+    "expected_errors": [
+      {
+        "type": "incorrect_order",
+        "topic": "Verbs"
+      }
+    ]
+  },
+  {
+    "id": "case_020",
+    "subject": "Science - OCR Typos Only",
+    "category": "ocr_messy",
+    "source_outline": [
+      "Rocks and minerals",
+      "Weathering",
+      "Erosion",
+      "Soil formation"
+    ],
+    "extracted_outline": [
+      "Rocks and mineals",
+      "Weatherlng",
+      "Erosion",
+      "Soil formaton"
+    ],
+    "expected_errors": []
   }
 ]

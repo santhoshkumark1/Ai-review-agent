@@ -2,24 +2,64 @@
   "dataset": "data/validation_cases.json",
   "baseline": {
     "summary": {
-      "total_cases": 10,
-      "completed_cases": 10,
+      "total_cases": 15,
+      "completed_cases": 15,
       "failed_cases": 0,
-      "true_positives": 11,
-      "false_positives": 6,
+      "true_positives": 16,
+      "false_positives": 22,
       "false_negatives": 0,
-      "precision": 0.6471,
+      "precision": 0.4211,
       "recall": 1.0,
-      "f1_score": 0.7857,
+      "f1_score": 0.5926,
       "exact_matches": 8,
-      "case_accuracy": 0.8,
-      "before_quality_errors": 11,
-      "after_quality_errors": 6,
+      "case_accuracy": 0.5333,
+      "before_quality_errors": 16,
+      "after_quality_errors": 22,
       "cases_improved": 7,
-      "cases_worsened": 2,
+      "cases_worsened": 7,
       "needs_human_review": 0,
       "total_tokens": 0,
-      "execution_time_seconds": 0.0009
+      "by_category": {
+        "ocr_messy": {
+          "total_cases": 5,
+          "completed_cases": 5,
+          "failed_cases": 0,
+          "true_positives": 5,
+          "false_positives": 16,
+          "false_negatives": 0,
+          "precision": 0.2381,
+          "recall": 1.0,
+          "f1_score": 0.3846,
+          "exact_matches": 0,
+          "case_accuracy": 0.0,
+          "before_quality_errors": 5,
+          "after_quality_errors": 16,
+          "cases_improved": 0,
+          "cases_worsened": 5,
+          "needs_human_review": 0,
+          "total_tokens": 0
+        },
+        "original": {
+          "total_cases": 10,
+          "completed_cases": 10,
+          "failed_cases": 0,
+          "true_positives": 11,
+          "false_positives": 6,
+          "false_negatives": 0,
+          "precision": 0.6471,
+          "recall": 1.0,
+          "f1_score": 0.7857,
+          "exact_matches": 8,
+          "case_accuracy": 0.8,
+          "before_quality_errors": 11,
+          "after_quality_errors": 6,
+          "cases_improved": 7,
+          "cases_worsened": 2,
+          "needs_human_review": 0,
+          "total_tokens": 0
+        }
+      },
+      "execution_time_seconds": 0.001
     },
     "cases": [
       {
@@ -58,6 +98,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -102,6 +143,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -140,6 +182,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -181,6 +224,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -236,6 +280,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -271,6 +316,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -308,6 +354,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -350,6 +397,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -388,6 +436,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -429,6 +478,279 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_011",
+        "subject": "Mathematics - OCR Typos + Missing + Invented",
+        "expected_errors": 2,
+        "detected_errors": 6,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "ratlos"
+          ],
+          [
+            "invented",
+            "unit rate"
+          ],
+          [
+            "missing",
+            "ratios"
+          ],
+          [
+            "missing",
+            "unit rates"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Ratlos",
+          "Rates",
+          "Unit rate",
+          "Percentages"
+        ],
+        "after_outline": [
+          "Ratios",
+          "Rates",
+          "Unit rates",
+          "Proportions"
+        ],
+        "reference_outline": [
+          "Ratlos",
+          "Rates",
+          "Unit rate",
+          "Proportions"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_012",
+        "subject": "History - OCR + Duplicate",
+        "expected_errors": 1,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "13 colonies"
+          ],
+          [
+            "invented",
+            "declaraton of independence"
+          ],
+          [
+            "missing",
+            "declaration of independence"
+          ],
+          [
+            "missing",
+            "thirteen colonies"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1_score": 0.3333
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "13 colonies",
+          "Boston Tea Party",
+          "Declaraton of Independence",
+          "Boston Tea Party"
+        ],
+        "after_outline": [
+          "Thirteen colonies",
+          "Boston Tea Party",
+          "Declaration of Independence"
+        ],
+        "reference_outline": [
+          "13 colonies",
+          "Boston Tea Party",
+          "Declaraton of Independence"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_013",
+        "subject": "Science - OCR Objective + Invented Objective",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "objective identfy magnetic materials"
+          ],
+          [
+            "missing",
+            "objective identify magnetic materials"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Unit: Magnetism",
+          "Objective: Identfy magnetic materials",
+          "Objective: Describe magnetic poles",
+          "Objective: Build an electric motor"
+        ],
+        "after_outline": [
+          "Unit: Magnetism",
+          "Objective: Identify magnetic materials",
+          "Objective: Describe magnetic poles"
+        ],
+        "reference_outline": [
+          "Unit: Magnetism",
+          "Objective: Identfy magnetic materials",
+          "Objective: Describe magnetic poles"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_014",
+        "subject": "English - OCR Typo + Ordering",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "punctuaton"
+          ],
+          [
+            "missing",
+            "punctuation"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Simple sentences",
+          "Complex sentences",
+          "Compound sentences",
+          "Punctuaton"
+        ],
+        "after_outline": [
+          "Simple sentences",
+          "Compound sentences",
+          "Complex sentences",
+          "Punctuation"
+        ],
+        "reference_outline": [
+          "Simple sentences",
+          "Compound sentences",
+          "Complex sentences",
+          "Punctuaton"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_015",
+        "subject": "Geography - OCR Typos Only",
+        "expected_errors": 0,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "climat"
+          ],
+          [
+            "invented",
+            "weather paterns"
+          ],
+          [
+            "missing",
+            "climate"
+          ],
+          [
+            "missing",
+            "weather patterns"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Climat",
+          "Weather paterns",
+          "Seasons"
+        ],
+        "after_outline": [
+          "Climate",
+          "Weather patterns",
+          "Seasons"
+        ],
+        "reference_outline": [
+          "Climat",
+          "Weather paterns",
+          "Seasons"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
         "status": "completed"
       }
     ]
@@ -437,24 +759,64 @@
   "ai_prompt_version": "3.0",
   "ai": {
     "summary": {
-      "total_cases": 10,
-      "completed_cases": 10,
+      "total_cases": 15,
+      "completed_cases": 15,
       "failed_cases": 0,
-      "true_positives": 10,
-      "false_positives": 7,
+      "true_positives": 15,
+      "false_positives": 23,
       "false_negatives": 1,
-      "precision": 0.5882,
-      "recall": 0.9091,
-      "f1_score": 0.7143,
+      "precision": 0.3947,
+      "recall": 0.9375,
+      "f1_score": 0.5556,
       "exact_matches": 6,
-      "case_accuracy": 0.6,
-      "before_quality_errors": 11,
-      "after_quality_errors": 7,
+      "case_accuracy": 0.4,
+      "before_quality_errors": 16,
+      "after_quality_errors": 17,
       "cases_improved": 6,
-      "cases_worsened": 3,
+      "cases_worsened": 5,
       "needs_human_review": 0,
-      "total_tokens": 6337,
-      "execution_time_seconds": 16.7219
+      "total_tokens": 9111,
+      "by_category": {
+        "ocr_messy": {
+          "total_cases": 5,
+          "completed_cases": 5,
+          "failed_cases": 0,
+          "true_positives": 5,
+          "false_positives": 15,
+          "false_negatives": 0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1_score": 0.4,
+          "exact_matches": 0,
+          "case_accuracy": 0.0,
+          "before_quality_errors": 5,
+          "after_quality_errors": 11,
+          "cases_improved": 0,
+          "cases_worsened": 3,
+          "needs_human_review": 0,
+          "total_tokens": 3391
+        },
+        "original": {
+          "total_cases": 10,
+          "completed_cases": 10,
+          "failed_cases": 0,
+          "true_positives": 10,
+          "false_positives": 8,
+          "false_negatives": 1,
+          "precision": 0.5556,
+          "recall": 0.9091,
+          "f1_score": 0.6897,
+          "exact_matches": 6,
+          "case_accuracy": 0.6,
+          "before_quality_errors": 11,
+          "after_quality_errors": 6,
+          "cases_improved": 6,
+          "cases_worsened": 2,
+          "needs_human_review": 0,
+          "total_tokens": 5720
+        }
+      },
+      "execution_time_seconds": 26.4292
     },
     "cases": [
       {
@@ -499,9 +861,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 385,
-          "completion_tokens": 99,
-          "total_tokens": 484
+          "completion_tokens": 102,
+          "total_tokens": 487
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -550,6 +913,7 @@
           "completion_tokens": 68,
           "total_tokens": 453
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -592,6 +956,7 @@
           "completion_tokens": 39,
           "total_tokens": 423
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -634,18 +999,23 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 391,
-          "completion_tokens": 62,
-          "total_tokens": 453
+          "completion_tokens": 61,
+          "total_tokens": 452
         },
+        "category": "original",
         "status": "completed"
       },
       {
         "case_id": "validation_005",
         "subject": "Geography - Paraphrase Only",
         "expected_errors": 0,
-        "detected_errors": 3,
+        "detected_errors": 4,
         "missed_errors": [],
         "false_positive_errors": [
+          [
+            "incorrect_order",
+            "using map scales"
+          ],
           [
             "invented",
             "lines of latitude and longitude"
@@ -661,7 +1031,7 @@
         ],
         "metrics": {
           "true_positives": 0,
-          "false_positives": 3,
+          "false_positives": 4,
           "false_negatives": 0,
           "precision": 0.0,
           "recall": 0,
@@ -688,9 +1058,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 395,
-          "completion_tokens": 113,
-          "total_tokens": 508
+          "completion_tokens": 147,
+          "total_tokens": 542
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -730,6 +1101,7 @@
           "completion_tokens": 63,
           "total_tokens": 452
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -765,12 +1137,13 @@
         "before_quality_errors": 1,
         "after_quality_errors": 0,
         "needs_human_review": false,
-        "attempts": 2,
+        "attempts": 1,
         "token_usage": {
-          "prompt_tokens": 953,
-          "completion_tokens": 131,
-          "total_tokens": 1084
+          "prompt_tokens": 401,
+          "completion_tokens": 34,
+          "total_tokens": 435
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -814,9 +1187,10 @@
         "attempts": 2,
         "token_usage": {
           "prompt_tokens": 946,
-          "completion_tokens": 180,
-          "total_tokens": 1126
+          "completion_tokens": 181,
+          "total_tokens": 1127
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -859,6 +1233,7 @@
           "completion_tokens": 48,
           "total_tokens": 923
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -875,7 +1250,7 @@
         "false_positive_errors": [
           [
             "incorrect_order",
-            "debugging"
+            "algorithms"
           ]
         ],
         "metrics": {
@@ -894,10 +1269,10 @@
           "Debugging"
         ],
         "after_outline": [
-          "Debugging",
-          "Functions",
           "Algorithms",
-          "Sequences"
+          "Functions",
+          "Sequences",
+          "Debugging"
         ],
         "reference_outline": [
           "Algorithms",
@@ -906,14 +1281,304 @@
           "Functions"
         ],
         "before_quality_errors": 1,
-        "after_quality_errors": 2,
+        "after_quality_errors": 1,
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 390,
-          "completion_tokens": 41,
-          "total_tokens": 431
+          "completion_tokens": 36,
+          "total_tokens": 426
         },
+        "category": "original",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_011",
+        "subject": "Mathematics - OCR Typos + Missing + Invented",
+        "expected_errors": 2,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "unit rate"
+          ],
+          [
+            "invented",
+            "ratlos"
+          ],
+          [
+            "missing",
+            "ratios"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1_score": 0.5714
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Ratlos",
+          "Rates",
+          "Unit rate",
+          "Percentages"
+        ],
+        "after_outline": [
+          "Ratios",
+          "Rates",
+          "Unit rate",
+          "Proportions"
+        ],
+        "reference_outline": [
+          "Ratlos",
+          "Rates",
+          "Unit rate",
+          "Proportions"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 395,
+          "completion_tokens": 151,
+          "total_tokens": 546
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_012",
+        "subject": "History - OCR + Duplicate",
+        "expected_errors": 1,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "boston tea party"
+          ],
+          [
+            "invented",
+            "declaraton of independence"
+          ],
+          [
+            "missing",
+            "thirteen colonies"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1_score": 0.4
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "13 colonies",
+          "Boston Tea Party",
+          "Declaraton of Independence",
+          "Boston Tea Party"
+        ],
+        "after_outline": [
+          "13 colonies",
+          "Thirteen colonies",
+          "Boston Tea Party"
+        ],
+        "reference_outline": [
+          "13 colonies",
+          "Boston Tea Party",
+          "Declaraton of Independence"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 400,
+          "completion_tokens": 132,
+          "total_tokens": 532
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_013",
+        "subject": "Science - OCR Objective + Invented Objective",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "objective identfy magnetic materials"
+          ],
+          [
+            "missing",
+            "objective identify magnetic materials"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Unit: Magnetism",
+          "Objective: Identfy magnetic materials",
+          "Objective: Describe magnetic poles",
+          "Objective: Build an electric motor"
+        ],
+        "after_outline": [
+          "Unit: Magnetism",
+          "Objective: Identfy magnetic materials",
+          "Objective: Identify magnetic materials",
+          "Objective: Describe magnetic poles"
+        ],
+        "reference_outline": [
+          "Unit: Magnetism",
+          "Objective: Identfy magnetic materials",
+          "Objective: Describe magnetic poles"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 1,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 1003,
+          "completion_tokens": 251,
+          "total_tokens": 1254
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_014",
+        "subject": "English - OCR Typo + Ordering",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "punctuaton"
+          ],
+          [
+            "missing",
+            "punctuation"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Simple sentences",
+          "Complex sentences",
+          "Compound sentences",
+          "Punctuaton"
+        ],
+        "after_outline": [
+          "Simple sentences",
+          "Compound sentences",
+          "Complex sentences",
+          "Punctuation"
+        ],
+        "reference_outline": [
+          "Simple sentences",
+          "Compound sentences",
+          "Complex sentences",
+          "Punctuaton"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 398,
+          "completion_tokens": 112,
+          "total_tokens": 510
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "validation_015",
+        "subject": "Geography - OCR Typos Only",
+        "expected_errors": 0,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "weather paterns"
+          ],
+          [
+            "invented",
+            "climat"
+          ],
+          [
+            "invented",
+            "weather paterns"
+          ],
+          [
+            "missing",
+            "climate"
+          ],
+          [
+            "missing",
+            "weather patterns"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 5,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Climat",
+          "Weather paterns",
+          "Seasons"
+        ],
+        "after_outline": [
+          "Climate",
+          "Weather patterns",
+          "Seasons"
+        ],
+        "reference_outline": [
+          "Climat",
+          "Weather paterns",
+          "Seasons"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 390,
+          "completion_tokens": 159,
+          "total_tokens": 549
+        },
+        "category": "ocr_messy",
         "status": "completed"
       }
     ]

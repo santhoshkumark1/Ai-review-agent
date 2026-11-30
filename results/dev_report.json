@@ -2,24 +2,64 @@
   "dataset": "data/sample_cases.json",
   "baseline": {
     "summary": {
-      "total_cases": 14,
-      "completed_cases": 14,
+      "total_cases": 20,
+      "completed_cases": 20,
       "failed_cases": 0,
-      "true_positives": 17,
-      "false_positives": 10,
+      "true_positives": 23,
+      "false_positives": 36,
       "false_negatives": 0,
-      "precision": 0.6296,
+      "precision": 0.3898,
       "recall": 1.0,
-      "f1_score": 0.7727,
+      "f1_score": 0.561,
       "exact_matches": 10,
-      "case_accuracy": 0.7143,
-      "before_quality_errors": 17,
-      "after_quality_errors": 10,
+      "case_accuracy": 0.5,
+      "before_quality_errors": 23,
+      "after_quality_errors": 36,
       "cases_improved": 9,
-      "cases_worsened": 2,
+      "cases_worsened": 8,
       "needs_human_review": 0,
       "total_tokens": 0,
-      "execution_time_seconds": 0.0011
+      "by_category": {
+        "ocr_messy": {
+          "total_cases": 6,
+          "completed_cases": 6,
+          "failed_cases": 0,
+          "true_positives": 6,
+          "false_positives": 26,
+          "false_negatives": 0,
+          "precision": 0.1875,
+          "recall": 1.0,
+          "f1_score": 0.3158,
+          "exact_matches": 0,
+          "case_accuracy": 0.0,
+          "before_quality_errors": 6,
+          "after_quality_errors": 26,
+          "cases_improved": 0,
+          "cases_worsened": 6,
+          "needs_human_review": 0,
+          "total_tokens": 0
+        },
+        "original": {
+          "total_cases": 14,
+          "completed_cases": 14,
+          "failed_cases": 0,
+          "true_positives": 17,
+          "false_positives": 10,
+          "false_negatives": 0,
+          "precision": 0.6296,
+          "recall": 1.0,
+          "f1_score": 0.7727,
+          "exact_matches": 10,
+          "case_accuracy": 0.7143,
+          "before_quality_errors": 17,
+          "after_quality_errors": 10,
+          "cases_improved": 9,
+          "cases_worsened": 2,
+          "needs_human_review": 0,
+          "total_tokens": 0
+        }
+      },
+      "execution_time_seconds": 0.0015
     },
     "cases": [
       {
@@ -61,6 +101,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -99,6 +140,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -139,6 +181,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -183,6 +226,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -217,6 +261,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -255,6 +300,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -307,6 +353,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -354,6 +401,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -393,6 +441,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -431,6 +480,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -472,6 +522,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -512,6 +563,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -551,6 +603,7 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
         "status": "completed"
       },
       {
@@ -601,6 +654,368 @@
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": null,
+        "category": "original",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_015",
+        "subject": "Science - OCR Typos + Real Errors",
+        "expected_errors": 2,
+        "detected_errors": 6,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "cellular respiraton"
+          ],
+          [
+            "invented",
+            "photosynthesls"
+          ],
+          [
+            "missing",
+            "cellular respiration"
+          ],
+          [
+            "missing",
+            "photosynthesis"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Photosynthesls",
+          "Cellular respiraton",
+          "Food chains",
+          "Volcanoes"
+        ],
+        "after_outline": [
+          "Photosynthesis",
+          "Cellular respiration",
+          "Food chains",
+          "Food webs"
+        ],
+        "reference_outline": [
+          "Photosynthesls",
+          "Cellular respiraton",
+          "Food chains",
+          "Food webs"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_016",
+        "subject": "Mathematics - OCR Typos + Invented",
+        "expected_errors": 1,
+        "detected_errors": 7,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "adding fractons"
+          ],
+          [
+            "invented",
+            "equivalnet fractions"
+          ],
+          [
+            "invented",
+            "introducton to fractions"
+          ],
+          [
+            "missing",
+            "adding fractions"
+          ],
+          [
+            "missing",
+            "equivalent fractions"
+          ],
+          [
+            "missing",
+            "introduction to fractions"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 6,
+          "false_negatives": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1_score": 0.25
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Introducton to fractions",
+          "Equivalnet fractions",
+          "Adding fractons",
+          "Subtracting fractions",
+          "Algebra"
+        ],
+        "after_outline": [
+          "Introduction to fractions",
+          "Equivalent fractions",
+          "Adding fractions",
+          "Subtracting fractions"
+        ],
+        "reference_outline": [
+          "Introducton to fractions",
+          "Equivalnet fractions",
+          "Adding fractons",
+          "Subtracting fractions"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 6,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_017",
+        "subject": "History - Abbreviations + Missing",
+        "expected_errors": 1,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "un"
+          ],
+          [
+            "invented",
+            "wwii"
+          ],
+          [
+            "missing",
+            "united nations"
+          ],
+          [
+            "missing",
+            "world war ii"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1_score": 0.3333
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "WWII",
+          "UN",
+          "Cold War"
+        ],
+        "after_outline": [
+          "World War II",
+          "United Nations",
+          "Cold War",
+          "Fall of the Berlin Wall"
+        ],
+        "reference_outline": [
+          "WWII",
+          "UN",
+          "Cold War",
+          "Fall of the Berlin Wall"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_018",
+        "subject": "Mathematics - OCR Objectives + Missing Objective",
+        "expected_errors": 1,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "objective classfy triangles by sides"
+          ],
+          [
+            "invented",
+            "objective find the area of a triangel"
+          ],
+          [
+            "missing",
+            "objective classify triangles by sides"
+          ],
+          [
+            "missing",
+            "objective find the area of a triangle"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1_score": 0.3333
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Unit 3: Geometry",
+          "Objective: Classfy triangles by sides",
+          "Objective: Find the area of a triangel"
+        ],
+        "after_outline": [
+          "Unit 3: Geometry",
+          "Objective: Classify triangles by sides",
+          "Objective: Measure angles with a protractor",
+          "Objective: Find the area of a triangle"
+        ],
+        "reference_outline": [
+          "Unit 3: Geometry",
+          "Objective: Classfy triangles by sides",
+          "Objective: Find the area of a triangel",
+          "Objective: Measure angles with a protractor"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_019",
+        "subject": "English - OCR Typo + Ordering",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "adverbz"
+          ],
+          [
+            "missing",
+            "adverbs"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Nouns",
+          "Adjectives",
+          "Verbs",
+          "Adverbz"
+        ],
+        "after_outline": [
+          "Nouns",
+          "Verbs",
+          "Adjectives",
+          "Adverbs"
+        ],
+        "reference_outline": [
+          "Nouns",
+          "Verbs",
+          "Adjectives",
+          "Adverbz"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_020",
+        "subject": "Science - OCR Typos Only",
+        "expected_errors": 0,
+        "detected_errors": 6,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "rocks and mineals"
+          ],
+          [
+            "invented",
+            "soil formaton"
+          ],
+          [
+            "invented",
+            "weatherlng"
+          ],
+          [
+            "missing",
+            "rocks and minerals"
+          ],
+          [
+            "missing",
+            "soil formation"
+          ],
+          [
+            "missing",
+            "weathering"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 6,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Rocks and mineals",
+          "Weatherlng",
+          "Erosion",
+          "Soil formaton"
+        ],
+        "after_outline": [
+          "Rocks and minerals",
+          "Weathering",
+          "Erosion",
+          "Soil formation"
+        ],
+        "reference_outline": [
+          "Rocks and mineals",
+          "Weatherlng",
+          "Erosion",
+          "Soil formaton"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 6,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": null,
+        "category": "ocr_messy",
         "status": "completed"
       }
     ]
@@ -609,24 +1024,64 @@
   "ai_prompt_version": "3.0",
   "ai": {
     "summary": {
-      "total_cases": 14,
-      "completed_cases": 14,
+      "total_cases": 20,
+      "completed_cases": 20,
       "failed_cases": 0,
-      "true_positives": 16,
-      "false_positives": 10,
+      "true_positives": 22,
+      "false_positives": 31,
       "false_negatives": 1,
-      "precision": 0.6154,
-      "recall": 0.9412,
-      "f1_score": 0.7442,
-      "exact_matches": 9,
-      "case_accuracy": 0.6429,
-      "before_quality_errors": 17,
-      "after_quality_errors": 8,
-      "cases_improved": 9,
-      "cases_worsened": 2,
-      "needs_human_review": 2,
-      "total_tokens": 7921,
-      "execution_time_seconds": 22.7892
+      "precision": 0.4151,
+      "recall": 0.9565,
+      "f1_score": 0.5789,
+      "exact_matches": 8,
+      "case_accuracy": 0.4,
+      "before_quality_errors": 23,
+      "after_quality_errors": 22,
+      "cases_improved": 10,
+      "cases_worsened": 6,
+      "needs_human_review": 1,
+      "total_tokens": 12674,
+      "by_category": {
+        "ocr_messy": {
+          "total_cases": 6,
+          "completed_cases": 6,
+          "failed_cases": 0,
+          "true_positives": 6,
+          "false_positives": 20,
+          "false_negatives": 0,
+          "precision": 0.2308,
+          "recall": 1.0,
+          "f1_score": 0.375,
+          "exact_matches": 0,
+          "case_accuracy": 0.0,
+          "before_quality_errors": 6,
+          "after_quality_errors": 15,
+          "cases_improved": 1,
+          "cases_worsened": 4,
+          "needs_human_review": 0,
+          "total_tokens": 4807
+        },
+        "original": {
+          "total_cases": 14,
+          "completed_cases": 14,
+          "failed_cases": 0,
+          "true_positives": 16,
+          "false_positives": 11,
+          "false_negatives": 1,
+          "precision": 0.5926,
+          "recall": 0.9412,
+          "f1_score": 0.7273,
+          "exact_matches": 8,
+          "case_accuracy": 0.5714,
+          "before_quality_errors": 17,
+          "after_quality_errors": 7,
+          "cases_improved": 9,
+          "cases_worsened": 2,
+          "needs_human_review": 1,
+          "total_tokens": 7867
+        }
+      },
+      "execution_time_seconds": 36.783
     },
     "cases": [
       {
@@ -672,6 +1127,7 @@
           "completion_tokens": 103,
           "total_tokens": 502
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -714,6 +1170,7 @@
           "completion_tokens": 4,
           "total_tokens": 400
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -755,9 +1212,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 394,
-          "completion_tokens": 37,
-          "total_tokens": 431
+          "completion_tokens": 38,
+          "total_tokens": 432
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -803,9 +1261,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 386,
-          "completion_tokens": 62,
-          "total_tokens": 448
+          "completion_tokens": 70,
+          "total_tokens": 456
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -841,9 +1300,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 380,
-          "completion_tokens": 93,
-          "total_tokens": 473
+          "completion_tokens": 96,
+          "total_tokens": 476
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -886,6 +1346,7 @@
           "completion_tokens": 32,
           "total_tokens": 418
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -934,9 +1395,10 @@
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 389,
-          "completion_tokens": 92,
-          "total_tokens": 481
+          "completion_tokens": 105,
+          "total_tokens": 494
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -992,6 +1454,7 @@
           "completion_tokens": 172,
           "total_tokens": 563
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -1035,24 +1498,30 @@
           "completion_tokens": 33,
           "total_tokens": 426
         },
+        "category": "original",
         "status": "completed"
       },
       {
         "case_id": "case_010",
         "subject": "Science - Punctuation and Case",
         "expected_errors": 0,
-        "detected_errors": 0,
+        "detected_errors": 1,
         "missed_errors": [],
-        "false_positive_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "food webs"
+          ]
+        ],
         "metrics": {
           "true_positives": 0,
-          "false_positives": 0,
+          "false_positives": 1,
           "false_negatives": 0,
-          "precision": 0,
+          "precision": 0.0,
           "recall": 0,
           "f1_score": 0
         },
-        "exact_error_match": true,
+        "exact_error_match": false,
         "before_outline": [
           "Food chains.",
           "FOOD WEBS",
@@ -1070,13 +1539,14 @@
         ],
         "before_quality_errors": 0,
         "after_quality_errors": 0,
-        "needs_human_review": true,
+        "needs_human_review": false,
         "attempts": 2,
         "token_usage": {
-          "prompt_tokens": 963,
-          "completion_tokens": 197,
-          "total_tokens": 1160
+          "prompt_tokens": 950,
+          "completion_tokens": 164,
+          "total_tokens": 1114
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -1122,6 +1592,7 @@
           "completion_tokens": 40,
           "total_tokens": 448
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -1166,6 +1637,7 @@
           "completion_tokens": 38,
           "total_tokens": 461
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -1210,10 +1682,11 @@
         "needs_human_review": true,
         "attempts": 2,
         "token_usage": {
-          "prompt_tokens": 977,
-          "completion_tokens": 216,
-          "total_tokens": 1193
+          "prompt_tokens": 965,
+          "completion_tokens": 194,
+          "total_tokens": 1159
         },
+        "category": "original",
         "status": "completed"
       },
       {
@@ -1230,7 +1703,7 @@
         "false_positive_errors": [
           [
             "incorrect_order",
-            "identifying the main idea"
+            "making inferences"
           ]
         ],
         "metrics": {
@@ -1250,9 +1723,9 @@
         ],
         "after_outline": [
           "Identifying the main idea",
+          "Supporting details",
           "Summarizing",
-          "Making inferences",
-          "Supporting details"
+          "Making inferences"
         ],
         "reference_outline": [
           "Identifying the main idea",
@@ -1261,14 +1734,375 @@
           "Making inferences"
         ],
         "before_quality_errors": 3,
-        "after_quality_errors": 1,
+        "after_quality_errors": 0,
         "needs_human_review": false,
         "attempts": 1,
         "token_usage": {
           "prompt_tokens": 403,
-          "completion_tokens": 114,
+          "completion_tokens": 115,
+          "total_tokens": 518
+        },
+        "category": "original",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_015",
+        "subject": "Science - OCR Typos + Real Errors",
+        "expected_errors": 2,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "cellular respiraton"
+          ],
+          [
+            "incorrect_order",
+            "photosynthesls"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 2,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1_score": 0.6667
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Photosynthesls",
+          "Cellular respiraton",
+          "Food chains",
+          "Volcanoes"
+        ],
+        "after_outline": [
+          "Photosynthesls",
+          "Cellular respiraton",
+          "Food chains",
+          "Food webs"
+        ],
+        "reference_outline": [
+          "Photosynthesls",
+          "Cellular respiraton",
+          "Food chains",
+          "Food webs"
+        ],
+        "before_quality_errors": 2,
+        "after_quality_errors": 0,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 402,
+          "completion_tokens": 115,
           "total_tokens": 517
         },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_016",
+        "subject": "Mathematics - OCR Typos + Invented",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "subtracting fractions"
+          ],
+          [
+            "missing",
+            "equivalent fractions"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Introducton to fractions",
+          "Equivalnet fractions",
+          "Adding fractons",
+          "Subtracting fractions",
+          "Algebra"
+        ],
+        "after_outline": [
+          "Introducton to fractions",
+          "Equivalnet fractions",
+          "Adding fractons",
+          "Equivalent fractions",
+          "Subtracting fractions"
+        ],
+        "reference_outline": [
+          "Introducton to fractions",
+          "Equivalnet fractions",
+          "Adding fractons",
+          "Subtracting fractions"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 1,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 973,
+          "completion_tokens": 217,
+          "total_tokens": 1190
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_017",
+        "subject": "History - Abbreviations + Missing",
+        "expected_errors": 1,
+        "detected_errors": 5,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "un"
+          ],
+          [
+            "invented",
+            "wwii"
+          ],
+          [
+            "missing",
+            "united nations"
+          ],
+          [
+            "missing",
+            "world war ii"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1_score": 0.3333
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "WWII",
+          "UN",
+          "Cold War"
+        ],
+        "after_outline": [
+          "World War II",
+          "United Nations",
+          "Cold War",
+          "Fall of the Berlin Wall"
+        ],
+        "reference_outline": [
+          "WWII",
+          "UN",
+          "Cold War",
+          "Fall of the Berlin Wall"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 4,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 396,
+          "completion_tokens": 172,
+          "total_tokens": 568
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_018",
+        "subject": "Mathematics - OCR Objectives + Missing Objective",
+        "expected_errors": 1,
+        "detected_errors": 4,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "objective find the area of a triangel"
+          ],
+          [
+            "invented",
+            "objective classfy triangles by sides"
+          ],
+          [
+            "invented",
+            "objective find the area of a triangel"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 3,
+          "false_negatives": 0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1_score": 0.4
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Unit 3: Geometry",
+          "Objective: Classfy triangles by sides",
+          "Objective: Find the area of a triangel"
+        ],
+        "after_outline": [
+          "Unit 3: Geometry",
+          "Objective: Measure angles with a protractor"
+        ],
+        "reference_outline": [
+          "Unit 3: Geometry",
+          "Objective: Classfy triangles by sides",
+          "Objective: Find the area of a triangel",
+          "Objective: Measure angles with a protractor"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 428,
+          "completion_tokens": 148,
+          "total_tokens": 576
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_019",
+        "subject": "English - OCR Typo + Ordering",
+        "expected_errors": 1,
+        "detected_errors": 3,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "invented",
+            "adverbz"
+          ],
+          [
+            "missing",
+            "adverbs"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1_score": 0.5
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Nouns",
+          "Adjectives",
+          "Verbs",
+          "Adverbz"
+        ],
+        "after_outline": [
+          "Nouns",
+          "Verbs",
+          "Adjectives",
+          "Adverbs"
+        ],
+        "reference_outline": [
+          "Nouns",
+          "Verbs",
+          "Adjectives",
+          "Adverbz"
+        ],
+        "before_quality_errors": 1,
+        "after_quality_errors": 2,
+        "needs_human_review": false,
+        "attempts": 1,
+        "token_usage": {
+          "prompt_tokens": 399,
+          "completion_tokens": 111,
+          "total_tokens": 510
+        },
+        "category": "ocr_messy",
+        "status": "completed"
+      },
+      {
+        "case_id": "case_020",
+        "subject": "Science - OCR Typos Only",
+        "expected_errors": 0,
+        "detected_errors": 7,
+        "missed_errors": [],
+        "false_positive_errors": [
+          [
+            "incorrect_order",
+            "erosion"
+          ],
+          [
+            "invented",
+            "rocks and mineals"
+          ],
+          [
+            "invented",
+            "soil formaton"
+          ],
+          [
+            "invented",
+            "weatherlng"
+          ],
+          [
+            "missing",
+            "rocks and minerals"
+          ],
+          [
+            "missing",
+            "soil formation"
+          ],
+          [
+            "missing",
+            "weathering"
+          ]
+        ],
+        "metrics": {
+          "true_positives": 0,
+          "false_positives": 7,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1_score": 0
+        },
+        "exact_error_match": false,
+        "before_outline": [
+          "Rocks and mineals",
+          "Weatherlng",
+          "Erosion",
+          "Soil formaton"
+        ],
+        "after_outline": [
+          "Rocks and minerals",
+          "Weathering",
+          "Erosion",
+          "Soil formation"
+        ],
+        "reference_outline": [
+          "Rocks and mineals",
+          "Weatherlng",
+          "Erosion",
+          "Soil formaton"
+        ],
+        "before_quality_errors": 0,
+        "after_quality_errors": 6,
+        "needs_human_review": false,
+        "attempts": 2,
+        "token_usage": {
+          "prompt_tokens": 1041,
+          "completion_tokens": 405,
+          "total_tokens": 1446
+        },
+        "category": "ocr_messy",
         "status": "completed"
       }
     ]

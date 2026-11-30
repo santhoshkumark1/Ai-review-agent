@@ -64,6 +64,19 @@ def summarize_results(results):
     }
 
 
+def summarize_by_category(results):
+
+    categories = sorted({c.get("category", "original") for c in results})
+
+    return {
+        category: summarize_results([
+            c for c in results
+            if c.get("category", "original") == category
+        ])
+        for category in categories
+    }
+
+
 def run_evaluation(reviewer, dataset):
 
     start = time.perf_counter()
@@ -71,6 +84,8 @@ def run_evaluation(reviewer, dataset):
     results = evaluate_dataset(dataset, reviewer=reviewer)
 
     summary = summarize_results(results)
+
+    summary["by_category"] = summarize_by_category(results)
 
     summary["execution_time_seconds"] = round(
         time.perf_counter() - start, 4

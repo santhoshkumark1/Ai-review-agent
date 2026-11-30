@@ -68,7 +68,7 @@ streamlit run frontend/dashboard.py
 python -m pytest tests/ -v
 ```
 
-Result: 44 automated tests passed (see results/test_results.txt).
+Result: 46 automated tests passed (see results/test_results.txt).
 
 ## Run Evaluation
 
@@ -127,83 +127,78 @@ after review.
 
 ## Evaluation Results
 
-Datasets: 14 development cases, 10 held-out cases (synthetic;
-synthetic data approved by the hiring contact). Labels follow
-the conventions in the AI prompt (ties in ordering flag the
-later item).
+Datasets are synthetic (approved by the hiring contact):
 
-### Rule-based baseline (current code)
+| Category | Development | Held-out | What it contains |
+|---|---:|---:|---|
+| `original` | 14 | 10 | Mostly exact wording with real errors; some paraphrases |
+| `ocr_messy` | 6 | 5 | OCR-style typos, abbreviations and misread objectives, plus real errors |
 
-| Metric | Development | Held-out |
-|---|---:|---:|
-| Precision | 62.96% | 64.71% |
-| Recall | 100% | 100% |
-| F1-score | 77.27% | 78.57% |
-| Case accuracy | 10/14 | 8/10 |
-| Quality errors before → after | 17 → 10 | 11 → 6 |
-| Cases improved / worsened | 9 / 2 | 7 / 2 |
+Labels follow the conventions in the AI prompt (ties in
+ordering flag the later item). Typos and abbreviations of a
+source topic are labelled as **not** errors. The held-out
+OCR cases were written separately and evaluated once.
 
-All baseline false positives come from paraphrases
-(e.g. "Cell structure" vs "Structure of cells"), which
-exact matching cannot recognize. The quality metric counts
-replacing a valid paraphrase with source wording as two
-differences, so paraphrase cases can get worse after review.
+### Detection: rule-based vs AI (gpt-4o-mini, prompt 3.0)
 
-### AI reviewer (gpt-4o-mini, prompt 3.0) vs baseline
+| Category | Metric | Rules dev | AI dev | Rules held-out | AI held-out |
+|---|---|---:|---:|---:|---:|
+| original | Precision | 62.96% | 59.26% | 64.71% | 55.56% |
+| original | Recall | 100% | 94.12% | 100% | 90.91% |
+| original | F1-score | 77.27% | 72.73% | 78.57% | 68.97% |
+| ocr_messy | Precision | 18.75% | 23.08% | 23.81% | 25.00% |
+| ocr_messy | Recall | 100% | 100% | 100% | 100% |
+| ocr_messy | F1-score | 31.58% | 37.50% | 38.46% | 40.00% |
+| ocr_messy | False alarms | 26 | 20 | 16 | 15 |
+| all | F1-score | 56.10% | 57.89% | 59.26% | 55.56% |
 
-| Metric | Baseline dev | AI dev (run 1 / run 2) | Baseline held-out | AI held-out |
+### Outline quality: errors before → after review
+
+| Category | Rules dev | AI dev | Rules held-out | AI held-out |
 |---|---:|---:|---:|---:|
-| Precision | 62.96% | 61.54% / 61.54% | 64.71% | 58.82% |
-| Recall | 100% | 94.12% / 94.12% | 100% | 90.91% |
-| F1-score | 77.27% | 74.42% / 74.42% | 78.57% | 71.43% |
-| Case accuracy | 10/14 | 8/14 / 9/14 | 8/10 | 6/10 |
-| Quality errors before → after | 17 → 10 | 17 → 7 / 17 → 8 | 11 → 6 | 11 → 7 |
-| Flagged for teacher review | 0 | 1 / 2 | 0 | 0 |
-| Tokens | 0 | 7,918 / 7,921 | 0 | 6,337 |
-| Run time | <0.01 s | 24.0 s / 22.8 s | <0.01 s | 16.7 s |
+| original | 17 → 10 | 17 → 7 | 11 → 6 | 11 → 6 |
+| ocr_messy | 6 → 26 | 6 → 15 | 5 → 16 | 5 → 11 |
 
-`results/dev_report.json` holds dev run 2;
-`results/validation_report.json` holds the held-out run.
+AI run: 12,674 tokens (dev, 20 cases, 36.8 s) and 9,111 tokens
+(held-out, 15 cases, 26.4 s); about $0.005 in total at
+gpt-4o-mini list prices. 1 dev case was flagged for teacher
+review. Full per-case output: `results/dev_report.json`,
+`results/validation_report.json`.
 
-**Findings**
+### Findings
 
-- **Review improves quality for both reviewers.** Quality
-  errors fell from 17 to 7–10 (dev) and from 11 to 6–7
-  (held-out).
-- **The AI reviewer did not beat the baseline on detection.**
-  F1 was 2.9 points lower on dev and 7.1 points lower on
-  held-out. No accuracy improvement is claimed.
-- **Paraphrases are still the main failure.** gpt-4o-mini
-  still flagged most paraphrases as invented + missing
-  (e.g. "Cell structure" vs "Structure of cells"), which
-  is the case the AI reviewer was meant to handle. In
-  case_007 it reported two invented items but only one
-  missing, so the correction dropped "States of matter":
-  a false positive that removed content.
-- **Ordering is less reliable than the rule-based logic.**
-  In case_014 and validation_010 the model flagged the
-  wrong item as moved; in validation_010 the correction
-  made the outline worse.
-- **Grounding and retries worked as a safety net.** 5 of 24
-  cases (run 2 dev + held-out) needed a second attempt after the check rejected
-  ungrounded or contradictory errors (for example, calling
-  "Food chains." invented when "Food chains" is in the
-  source). In 2 dev cases the second attempt was still
-  ungrounded, so the result was flagged for teacher review.
-- **Run-to-run variation exists at temperature 0.**
-  Precision/recall were identical across the two dev runs,
-  but case accuracy (8 vs 9), after-quality (7 vs 8) and
-  escalations (1 vs 2) changed.
+- **On exact wording, review clearly improves quality** and
+  rules are enough: errors fell from 17 to 7–10 (dev) and
+  11 to 6 (held-out). The AI is slightly less accurate here.
+- **On OCR-style text, rules raise many false alarms**: every
+  typo becomes a "missing" + "invented" pair (26 false alarms
+  for 6 real errors on dev).
+- **gpt-4o-mini reduced those false alarms only slightly**
+  (26 → 20 dev, 16 → 15 held-out). It recognised some typos
+  and abbreviations (e.g. "Photosynthesls", "Cellular
+  respiraton") but treated many others as different topics
+  ("Weatherlng", "Punctuaton", "WWII"), and it added false
+  ordering errors in 9 of 11 OCR cases.
+- **Both reviewers found every real error in OCR cases**
+  (100% recall); the difference is only in false alarms.
+- **Metric caveat:** the quality metric compares against the
+  extracted outline with labelled errors fixed, so a typo stays
+  in the reference. A reviewer that replaces "Photosynthesls"
+  with the correctly spelled source topic is counted as making
+  two errors, although a teacher might prefer that outcome.
+  For OCR cases, the detection table (false alarms) is the more
+  meaningful measure.
+- **Conclusion:** the AI's intended advantage, recognising
+  misspelled or reworded topics, is real but small with
+  gpt-4o-mini and prompt 3.0. No overall accuracy improvement
+  over rules is claimed.
 
-**Cost.** Dev run: 6,688 input + 1,233 output tokens over
-16 calls; held-out: 5,493 + 844 over 13 calls. At
-gpt-4o-mini list prices ($0.15 / $0.60 per million input /
-output tokens) that is about $0.0017 and $0.0013 per run.
+### Earlier AI runs on the original cases
 
-**Implication.** A hybrid is the likely next step: use the
-model only to decide which items match semantically, and
-let deterministic code handle ordering, duplicates and
-correction.
+Two earlier runs on the 14 original development cases gave
+F1 74.42% both times, with case accuracy 8/14 and 9/14 and 1–2
+cases flagged for teacher review, showing small run-to-run
+variation at temperature 0.
 
 ### Earlier results (prompt 2.0, 8 + 3 cases)
 
@@ -247,7 +242,11 @@ correction step that copied the source outline.
 ## Future Improvements
 
 - Hybrid reviewer: model decides semantic matches only;
-  code handles ordering, duplicates and correction.
+  code handles ordering, duplicates and correction. This
+  removes the AI's false ordering errors.
+- Tell the model explicitly that OCR spelling errors refer
+  to the same topic, and add fuzzy string matching for typos
+  before calling the model; tune on development data only.
 - Compare a stronger model against gpt-4o-mini.
 - Require a matching missing/invented pair before removing
   an item flagged as invented, to avoid content loss.

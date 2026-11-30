@@ -76,45 +76,39 @@ they do not address the review requirements.
   stopping after the maximum attempts and token usage
   accounting.
 
-44 automated tests pass (results/test_results.txt).
+46 automated tests pass (results/test_results.txt).
 
 ## 5. Evaluation Findings
 
-Datasets: 14 development and 10 held-out synthetic cases,
-covering missing, invented, duplicate, reordered and
-paraphrased items and missing/invented objectives.
+Datasets: 20 development and 15 held-out synthetic cases
+in two categories. `original` (14 + 10) uses mostly exact
+wording with real errors and some paraphrases. `ocr_messy`
+(6 + 5) adds OCR-style typos, abbreviations and misread
+objectives alongside real errors; typos of a source topic
+are labelled as not errors. Held-out OCR cases were written
+separately and evaluated once.
 
 Before/after quality is measured against a gold reference:
 the extracted outline with the labelled errors applied.
 
-Rule-based baseline (current code):
+| F1-score | Rules dev | AI dev | Rules held-out | AI held-out |
+|---|---:|---:|---:|---:|
+| original | 77.27% | 72.73% | 78.57% | 68.97% |
+| ocr_messy | 31.58% | 37.50% | 38.46% | 40.00% |
+| False alarms (ocr_messy) | 26 | 20 | 16 | 15 |
 
-| | Development | Held-out |
-|---|---:|---:|
-| F1-score | 77.27% | 78.57% |
-| Recall | 100% | 100% |
-| Quality errors before → after | 17 → 10 | 11 → 6 |
+Both reviewers found every real error in the OCR cases.
+On exact wording, review clearly improved quality (17 → 7–10
+errors on dev) and rules were sufficient. On OCR text, rules
+turned every typo into a missing + invented pair. gpt-4o-mini
+reduced these false alarms only slightly: it recognised some
+typos but not others, and added false ordering errors in 9 of
+11 OCR cases. No accuracy improvement over rules is claimed.
 
-All remaining baseline errors come from paraphrases.
-
-AI reviewer (gpt-4o-mini, prompt 3.0):
-
-| | Development (2 runs) | Held-out |
-|---|---:|---:|
-| F1-score | 74.42% | 71.43% |
-| Recall | 94.12% | 90.91% |
-| Quality errors before → after | 17 → 7 / 8 | 11 → 7 |
-| Flagged for teacher review | 1 / 2 | 0 |
-
-Review improved outline quality with both reviewers, but
-the AI reviewer did not beat the baseline on detection, so
-no accuracy improvement is claimed. The model still
-treated most paraphrases as invented + missing and
-sometimes flagged the wrong item as moved. In one case a
-false positive removed a valid topic. Grounding with retry
-caught ungrounded or contradictory output in 5 of 24 cases
-and escalated 2. Results varied slightly between runs at
-temperature 0.
+The quality metric keeps typos in the reference, so replacing
+a misspelled topic with the correct source spelling counts as
+two errors. For OCR cases, false alarms are the more
+meaningful measure.
 
 Earlier prompt 2.0 results are archived in
 results/archive_prompt_v2/.
@@ -161,6 +155,9 @@ prompt version 3.0 and temperature 0.
 
 - Hybrid reviewer: the model decides semantic matches
   only; code handles ordering, duplicates and correction.
+- Handle OCR typos explicitly (fuzzy matching before the
+  model, and a prompt that names spelling errors), tuned on
+  development data only.
 - Compare a stronger model and repeat runs to measure
   variation more precisely.
 - Add a unit/objective hierarchy.
@@ -176,10 +173,10 @@ prompt version 3.0 and temperature 0.
 - Timeout: 30 seconds
 - Review attempts: up to 2
 
-Token usage is recorded per case. Prompt 3.0 runs:
-dev 6,688 input + 1,233 output tokens (16 calls),
-held-out 5,493 + 844 (13 calls); about $0.0017 and
-$0.0013 per run at gpt-4o-mini list prices. Earlier prompt 2.0 runs: 31 requests,
+Token usage is recorded per case. Latest prompt 3.0 runs:
+dev 10,302 input + 2,372 output tokens (24 calls),
+held-out 7,527 + 1,584 (18 calls); about $0.0030 and
+$0.0021 at gpt-4o-mini list prices. Earlier prompt 2.0 runs: 31 requests,
 14,320 tokens, $0.006 displayed spend (dashboard
 aggregate, may include other requests).
 
