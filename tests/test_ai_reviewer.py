@@ -232,3 +232,12 @@ def test_grounding_rejects_contradictions():
 
     assert [(e.type, e.topic) for e in grounded] == [("missing", "Decimals")]
     assert len(problems) == 3
+
+
+def test_ai_missing_api_key_returns_503(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+    response = client.post("/review/ai", json=payload)
+
+    assert response.status_code == 503
+    assert "OPENAI_API_KEY" in response.json()["detail"]

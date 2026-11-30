@@ -157,8 +157,14 @@ if st.button(
             )
 
         if response.status_code != 200:
+            try:
+                detail = response.json().get("detail", "")
+            except ValueError:
+                detail = ""
+
             st.error(
                 f"Review failed. HTTP {response.status_code}"
+                + (f": {detail}" if isinstance(detail, str) and detail else "")
             )
             st.stop()
 

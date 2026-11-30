@@ -68,7 +68,7 @@ streamlit run frontend/dashboard.py
 python -m pytest tests/ -v
 ```
 
-Result: 43 automated tests passed (see results/test_results.txt).
+Result: 44 automated tests passed (see results/test_results.txt).
 
 ## Run Evaluation
 

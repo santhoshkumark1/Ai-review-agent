@@ -76,7 +76,7 @@ they do not address the review requirements.
   stopping after the maximum attempts and token usage
   accounting.
 
-43 automated tests pass (results/test_results.txt).
+44 automated tests pass (results/test_results.txt).
 
 ## 5. Evaluation Findings
 
